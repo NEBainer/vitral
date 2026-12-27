@@ -1,0 +1,90 @@
+/* Tokens de Vitral. No usar colores ni tamaños sueltos fuera de este archivo. */
+:root {
+  /* Interfaz: blanco, tinta y un solo acento para las acciones */
+  --fondo: #ffffff;
+  --tinta: #17181c;
+  --tinta-suave: #4f5463;
+  --superficie: #eeeff2;
+  --linea: #e6e8ec;
+  --borde-campo: #8a8f9c;
+  --acento: #2347c5;
+  --acento-suave: #eef1fc;
+  --peligro: #b42318; /* solo errores y acciones destructivas */
+
+  /* Vidrios: el color de categoría vive acá y en marcas chicas */
+  --vidrio-finanzas-1: #3da35d;
+  --vidrio-finanzas-2: #26824a;
+  --vidrio-finanzas-3: #69be80;
+  --vidrio-personal-1: #f2b632;
+  --vidrio-personal-2: #e39a12;
+  --vidrio-personal-3: #f7cd62;
+  --vidrio-bienestar-1: #1593a5;
+  --vidrio-bienestar-2: #0b7383;
+  --vidrio-bienestar-3: #4db7c5;
+  --vidrio-relaciones-1: #e0526a;
+  --vidrio-relaciones-2: #c2344f;
+  --vidrio-relaciones-3: #ee8293;
+  --vidrio-profesional-1: #7b4fc9;
+  --vidrio-profesional-2: #5f35ac;
+  --vidrio-profesional-3: #9a74dc;
+
+  /* Apagado siempre en gris: lo pendiente nunca se muestra en rojo */
+  --vidrio-apagado-1: #eeeff2;
+  --vidrio-apagado-2: #e6e8ec;
+  --vidrio-apagado-3: #f4f5f7;
+  --plomo: #17181c;
+  --centro-completo: #ffe9a8;
+
+  /* Fondo de la celebración, con texto blanco */
+  --fiesta-finanzas: #14532d;
+  --fiesta-personal: #6e4700;
+  --fiesta-bienestar: #07505c;
+  --fiesta-relaciones: #84182d;
+  --fiesta-profesional: #43237f;
+
+  /* Tipografía: 4 tamaños y 2 pesos. 14px solo en botones chicos y ayudas; 12px en SMART */
+  --fuente-titulo: 'Gabarito', system-ui, sans-serif;
+  --fuente-texto: 'Figtree', system-ui, sans-serif;
+  --t-heroe: 2rem;
+  --t-titulo: 1.25rem;
+  --t-cuerpo: 1rem;
+  --t-ayuda: 0.875rem;
+  --t-meta: 0.8125rem;
+  --peso-normal: 400;
+  --peso-fuerte: 600;
+
+  /* Espacios, radios y tacto */
+  --e-relacionado: 8px;
+  --e-grupo: 16px;
+  --e-seccion: 24px;
+  --margen: 20px;
+  --radio-chip: 12px;
+  --radio-boton: 14px;
+  --radio-hoja: 24px;
+  --tacto-min: 44px;
+  --alto-boton: 52px;
+  --foco: 2px;
+
+  /* Estructura. El corte a barra lateral es 1024px: un @media no puede leer variables */
+  --e-minimo: 4px;
+  --borde: 1px;
+  --icono: 20px;
+  --alto-barra: 68px; /* sin contar el área segura del iPhone */
+  --ancho-lateral: 220px;
+  --ancho-contenido: 1040px;
+
+  /* Movimiento */
+  --entra: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --sale: cubic-bezier(0.4, 0, 1, 1);
+  --dur-hoja: 320ms;
+  --dur-vidrio: 700ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

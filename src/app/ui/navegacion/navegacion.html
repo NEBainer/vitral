@@ -1,0 +1,30 @@
+<nav aria-label="Principal">
+  <!-- exact: sin esto, "/" quedaría activo en todas las rutas. -->
+  <a
+    routerLink="/"
+    routerLinkActive
+    [routerLinkActiveOptions]="{ exact: true }"
+    ariaCurrentWhenActive="page"
+  >
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <circle class="relleno" cx="10" cy="10" r="7.5" />
+      <path class="rayos" d="M10 10V2.5M10 10l7-2.5M10 10l4.5 6M10 10l-4.5 6M10 10L3 7.5" />
+    </svg>
+    Este año
+  </a>
+  <a routerLink="/objetivos" routerLinkActive ariaCurrentWhenActive="page">
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M3 5.5l1.5 1.5L7 4M3 13.5l1.5 1.5L7 12M10.5 6H17M10.5 14H17" />
+    </svg>
+    Objetivos
+  </a>
+  <a routerLink="/anios" routerLinkActive ariaCurrentWhenActive="page">
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <circle class="relleno" cx="6" cy="6" r="3.2" />
+      <circle class="relleno" cx="14" cy="6" r="3.2" />
+      <circle class="relleno" cx="6" cy="14" r="3.2" />
+      <circle class="relleno" cx="14" cy="14" r="3.2" />
+    </svg>
+    Años
+  </a>
+</nav>

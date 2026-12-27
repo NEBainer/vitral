@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Vitrales con distinta cantidad de objetivos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600&display=swap">
+<style>
+body{margin:0}
+a{color:#17181C}a:hover{color:#2347C5}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #2347C5;outline-offset:2px}
+input:focus,textarea:focus{outline:3px solid #C9D3F7;border-color:#2347C5!important}
+</style>
+</helmet>
+<div style="width: 1080px; height: 440px; box-sizing: border-box; padding: 32px 40px; background: #FFFFFF; color: #17181C; font-family: Figtree, system-ui, sans-serif; font-size: 16px; line-height: 1.4; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 50px">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <dc-import name="Roseton" levels="0.75|0.6|0.9|0.5|0.7" size="300px" hint-size="300px,300px"></dc-import>
+    <h2 style="margin: 8px 0 0; font-family: Gabarito, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">5 objetivos</h2>
+    <p style="margin: 0; font-size: 14px; color: #4F5463">Uno por categoría.</p>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <dc-import name="Roseton" levels="0.9,0.5,0.7|0.8|0.6,0.9|0.65|0.75" size="300px" hint-size="300px,300px"></dc-import>
+    <h2 style="margin: 8px 0 0; font-family: Gabarito, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">8 objetivos</h2>
+    <p style="margin: 0; font-size: 14px; color: #4F5463">3 en Finanzas, 2 en Bienestar y 1 en el resto.</p>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <dc-import name="Roseton" levels="0.9,0.5,1|0.7,1,0.6|0.8,0.6|1,0.7,0.9|0.6,0.85" size="300px" hint-size="300px,300px"></dc-import>
+    <h2 style="margin: 8px 0 0; font-family: Gabarito, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">13 objetivos</h2>
+    <p style="margin: 0; font-size: 14px; color: #4F5463">Entre 2 y 3 en cada categoría.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":440}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

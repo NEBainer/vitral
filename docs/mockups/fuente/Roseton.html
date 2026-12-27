@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Rosetón del año</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<svg viewBox="0 0 320 320" role="img" aria-label="{{label}}" style="display: block; width: {{size}}; height: {{size}}">
+<sc-for list="{{panes}}" as="p" hint-placeholder-count="60">
+<path d="{{p.d}}" fill="{{p.fill}}" stroke="{{lead}}" stroke-width="2.5" stroke-linejoin="round" style="{{motion}}"></path>
+</sc-for>
+<sc-for list="{{spokes}}" as="s" hint-placeholder-count="9">
+<path d="{{s.d}}" fill="none" stroke="{{lead}}" stroke-width="{{s.w}}" stroke-linecap="round"></path>
+</sc-for>
+<circle cx="160" cy="160" r="25" fill="{{centro}}" stroke="{{lead}}" stroke-width="5"></circle>
+</svg>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"levels":{"editor":"text","default":"0.6,0.38,0.67|0.58|0.48,0.27|0.42,0.33|0.8"},"size":{"editor":null,"default":"320px"},"only":{"editor":null,"default":""},"lead":{"editor":"color","default":"#17181C"},"$preview":{"width":320,"height":320}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Una categoría por "|", un objetivo por coma, avance de 0 a 1.
+    const cats = String(this.props.levels ?? '0.6,0.38,0.67|0.58|0.48,0.27|0.42,0.33|0.8').split('|').map((c) => c.split(',').map(Number));
+    const only = String(this.props.only ?? '');
+    const lead = this.props.lead ?? '#17181C';
+    const glass = [
+      ['#3DA35D', '#26824A', '#69BE80'],
+      ['#F2B632', '#E39A12', '#F7CD62'],
+      ['#1593A5', '#0B7383', '#4DB7C5'],
+      ['#E0526A', '#C2344F', '#EE8293'],
+      ['#7B4FC9', '#5F35AC', '#9A74DC']
+    ];
+    const pale = ['#EEEFF2', '#E6E8EC', '#F4F5F7'];
+    // Vidrios por anillo según cuántos objetivos comparten el pétalo.
+    const cortes = { 1: [2, 3, 4, 3], 2: [1, 2, 3, 2], 3: [1, 1, 2, 2], 4: [1, 1, 1, 2] };
+    const radios = [25, 52, 84, 116, 136];
+    const at = (r, a) => {
+      const t = (a - 90) * Math.PI / 180;
+      return (160 + r * Math.cos(t)).toFixed(2) + ' ' + (160 + r * Math.sin(t)).toFixed(2);
+    };
+    const panes = [], spokes = [];
+    let total = 0, lit = 0;
+    cats.forEach((metas, s) => {
+      const ancho = 72 / metas.length, corte = cortes[metas.length] || cortes[4];
+      const vidrios = corte.reduce((a, b) => a + b, 0);
+      metas.forEach((f, g) => {
+        const desde = s * 72 + g * ancho, on = f >= 1 ? vidrios : Math.min(vidrios - 1, Math.ceil(vidrios * f - 1e-3));
+        const visible = only === '' || only === String(s) || only === s + '.' + g;
+        total += vidrios; lit += on;
+        let k = 0;
+        corte.forEach((n, ri) => {
+          const r0 = radios[ri], r1 = radios[ri + 1], step = ancho / n;
+          for (let i = 0; i < n; i++, k++) {
+            const a0 = desde + i * step, a1 = a0 + step;
+            const outer = ri === 3 ? (r1 * Math.sin(step * Math.PI / 360) * 1.12).toFixed(2) : r1;
+            panes.push({
+              d: 'M' + at(r0, a0) + ' L' + at(r1, a0) + ' A' + outer + ' ' + outer + ' 0 0 1 ' + at(r1, a1) + ' L' + at(r0, a1) + ' A' + r0 + ' ' + r0 + ' 0 0 0 ' + at(r0, a0) + ' Z',
+              fill: (k < on && visible ? glass[s] : pale)[(i + ri + g) % 3]
+            });
+          }
+        });
+        spokes.push({ d: 'M' + at(25, desde) + ' L' + at(136, desde), w: g === 0 ? 7 : 4 });
+      });
+    });
+    const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return {
+      panes, spokes, lead,
+      size: this.props.size ?? '320px',
+      centro: lit === total ? '#FFE9A8' : '#FFFFFF',
+      motion: calm ? {} : { transition: 'fill 700ms cubic-bezier(.2,.8,.2,1)' },
+      label: 'Vitral del año: ' + lit + ' de ' + total + ' vidrios encendidos'
+    };
+  }
+}
+</script>
+</body>
+</html>

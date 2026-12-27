@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Tus años</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600&display=swap">
+<style>
+body{margin:0}
+a{color:#4F5463}a:hover{color:#17181C}
+button:focus-visible,a:focus-visible{outline:3px solid #2347C5;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #FFFFFF; color: #17181C; font-family: Figtree, system-ui, sans-serif; font-size: 16px; line-height: 1.4; display: flex; flex-direction: column">
+  <div style="padding: 24px 20px 0">
+    <h1 style="margin: 0; font-family: Gabarito, sans-serif; font-weight: 600; font-size: 32px; line-height: 1.1">Tus años</h1>
+    <p style="margin: 8px 0 0; color: #4F5463">Así se vería en 2030, con cuatro años cargados.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; padding: 22px 20px 0">
+    <sc-for list="{{anios}}" as="a" hint-placeholder-count="4">
+      <button style="border: 0; padding: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; font-family: Figtree, sans-serif">
+        <dc-import name="Roseton" levels="{{a.levels}}" size="168px" hint-size="168px,168px"></dc-import>
+        <span style="display: block; margin-top: 6px; font-family: Gabarito, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">{{a.anio}}</span>
+        <span style="display: block; font-size: 13px; color: #4F5463">{{a.dato}}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="margin: 24px 20px 0; padding-top: 18px; border-top: 1px solid #E6E8EC">
+    <h2 style="margin: 0; font-family: Gabarito, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Profesional es lo que más completás</h2>
+    <p style="margin: 6px 0 0; font-size: 14px; color: #4F5463">Cumpliste todos sus objetivos en los tres años que cerraste.</p>
+  </div>
+
+  <nav aria-label="Principal" style="margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #E6E8EC; padding: 4px 8px 12px">
+    <a href="Main.dc.html" style="min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 13px">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="7.5"></circle><path d="M10 10V2.5M10 10l7 -2.5M10 10l4.5 6M10 10l-4.5 6M10 10L3 7.5"></path></svg>Este año</a>
+    <a href="Objetivo.dc.html" style="min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 13px">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5l1.5 1.5L7 4M3 13.5l1.5 1.5L7 12M10.5 6H17M10.5 14H17"></path></svg>Objetivos</a>
+    <a href="Anios.dc.html" aria-current="page" style="min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 13px; font-weight: 600; color: #17181C">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="#17181C" stroke="#17181C" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="6" r="3.2"></circle><circle cx="14" cy="6" r="3.2"></circle><circle cx="6" cy="14" r="3.2"></circle><circle cx="14" cy="14" r="3.2"></circle></svg>Años</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      anios: [
+        { anio: '2030', levels: '0.4|0.3,0.5|0.5|0.4,0.2,0.2|0.3', dato: '8 objetivos en curso' },
+        { anio: '2029', levels: '1|1,1,0.7|1,1|1,1|1', dato: '8 de 9 cumplidos' },
+        { anio: '2028', levels: '1,0.4|1|1,1,0.5|0.6|1,1', dato: '6 de 9 cumplidos' },
+        { anio: '2027', levels: '1,1,0.7|0.84|1,0.6|0.75,1|1', dato: '5 de 9 cumplidos' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

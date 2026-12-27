@@ -1,0 +1,89 @@
+nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  height: calc(var(--alto-barra) + env(safe-area-inset-bottom));
+  padding: var(--e-minimo) var(--e-relacionado) 0;
+  border-top: var(--borde) solid var(--linea);
+  background: var(--fondo);
+}
+
+a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-minimo);
+  min-height: var(--alto-boton);
+  border-radius: var(--radio-chip);
+  color: var(--tinta-suave);
+  font-size: var(--t-meta);
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+/* El foco va por dentro para que no lo corte el borde de la pantalla. */
+a:focus-visible {
+  outline-offset: calc(var(--foco) * -1);
+}
+
+a[aria-current='page'] {
+  color: var(--tinta);
+  font-weight: var(--peso-fuerte);
+}
+
+svg {
+  flex: none;
+  width: var(--icono);
+  height: var(--icono);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+a[aria-current='page'] .relleno {
+  fill: currentColor;
+}
+
+a[aria-current='page'] .rayos {
+  stroke: var(--fondo);
+}
+
+/* Solo con mouse: en táctil el hover queda pegado después de tocar. */
+@media (hover: hover) {
+  a:hover {
+    color: var(--tinta);
+    background: var(--superficie);
+  }
+}
+
+@media (min-width: 1024px) {
+  nav {
+    inset: 0 auto 0 0;
+    grid-template-columns: 1fr;
+    gap: var(--e-minimo);
+    width: var(--ancho-lateral);
+    height: auto;
+    padding: calc(var(--e-seccion) * 2) var(--e-grupo);
+    border-top: 0;
+    border-right: var(--borde) solid var(--linea);
+  }
+
+  a {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--e-relacionado);
+    min-height: var(--tacto-min);
+    padding: 0 var(--e-grupo);
+    font-size: var(--t-cuerpo);
+  }
+
+  a[aria-current='page'] {
+    background: var(--superficie);
+  }
+}

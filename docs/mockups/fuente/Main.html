@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Este año</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600&display=swap">
+<style>
+body{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2347C5;outline-offset:2px}
+a{color:#4F5463}a:hover{color:#17181C}
+@keyframes subir{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #FFFFFF; color: #17181C; font-family: Figtree, system-ui, sans-serif; font-size: 16px; line-height: 1.35; display: flex; flex-direction: column">
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 12px 0 20px">
+    <div style="display: flex; align-items: baseline; gap: 8px">
+      <h1 style="margin: 0; font-family: Gabarito, sans-serif; font-weight: 600; font-size: 32px; line-height: 1.1">2027</h1>
+      <span style="font-size: 13px; color: #4F5463; font-variant-numeric: tabular-nums">{{total}} vidrios encendidos</span>
+    </div>
+    <button aria-label="{{sonidoLabel}}" onClick="{{toggleSonido}}" style="width: 44px; height: 44px; border: 0; background: transparent; display: grid; place-items: center; padding: 0">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#17181C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5v5h3l4 3.5V4L6 7.5H3Z"></path><path d="{{ondas}}"></path></svg>
+    </button>
+  </div>
+
+  <div style="display: flex; justify-content: center; padding: 6px 0 8px">
+    <dc-import name="Roseton" levels="{{levels}}" size="318px" hint-size="318px,318px"></dc-import>
+  </div>
+
+  <div style="display: flex; flex-direction: column; padding: 0 8px; flex-grow: 1">
+    <sc-for list="{{categorias}}" as="c" hint-placeholder-count="5">
+      <button aria-label="{{c.resumen}}" onClick="{{c.abrir}}" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 12px; border: 0; border-radius: 12px; background: transparent; text-align: left">
+        <span aria-hidden="true" style="flex: none; width: 12px; height: 12px; border-radius: 3px; transform: rotate(45deg); background: {{c.color}}"></span>
+        <span style="flex-grow: 1; font-weight: 600">{{c.nombre}}</span>
+        <span aria-hidden="true" style="flex: none; width: 168px; display: flex; gap: 4px">
+          <sc-for list="{{c.metas}}" as="m" hint-placeholder-count="2">
+            <span style="flex: 1 1 0; height: 12px; border-radius: 3px; overflow: hidden; background: #E2E4E9"><span style="display: block; height: 12px; width: {{m.pct}}; background: {{c.color}}; transition: width .7s cubic-bezier(.2,.8,.2,1)"></span></span>
+          </sc-for>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="padding: 8px 20px 10px">
+    <button onClick="{{abrirPrimero}}" style="width: 100%; height: 52px; border: 0; border-radius: 14px; background: #2347C5; color: #FFFFFF; font-weight: 600">Anotar avance</button>
+  </div>
+  <nav aria-label="Principal" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #E6E8EC; padding: 4px 8px 12px">
+    <a href="Main.dc.html" aria-current="page" style="min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 13px; font-weight: 600; color: #17181C">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="#17181C" stroke="#17181C" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="7.5"></circle><path d="M10 10V2.5M10 10l7 -2.5M10 10l4.5 6M10 10l-4.5 6M10 10L3 7.5" stroke="#FFFFFF"></path></svg>Este año</a>
+    <a href="Objetivo.dc.html" style="min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 13px">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5l1.5 1.5L7 4M3 13.5l1.5 1.5L7 12M10.5 6H17M10.5 14H17"></path></svg>Objetivos</a>
+    <a href="Anios.dc.html" style="min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 13px">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3.2"></circle><circle cx="14" cy="6" r="3.2"></circle><circle cx="6" cy="14" r="3.2"></circle><circle cx="14" cy="14" r="3.2"></circle></svg>Años</a>
+  </nav>
+
+  <sc-if value="{{hayAviso}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: absolute; left: 20px; right: 20px; bottom: 136px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 6px 6px 16px; border-radius: 14px; background: #17181C; color: #FFFFFF; font-size: 14px">
+      <span>{{aviso}}</span>
+      <button onClick="{{deshacer}}" style="flex: none; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #FFFFFF; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">Deshacer</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{hoja}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: rgba(23,24,28,.5); display: flex; flex-direction: column; justify-content: flex-end">
+      <div role="dialog" aria-modal="true" aria-label="Anotar avance" style="background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 16px; animation: subir .32s cubic-bezier(.2,.8,.2,1)">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-right: -10px">
+          <h2 style="margin: 0; font-family: Gabarito, sans-serif; font-weight: 600; font-size: 20px">¿En qué avanzaste?</h2>
+          <button aria-label="Cerrar" onClick="{{cerrar}}" style="width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 20 20" stroke="#17181C" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"></path></svg></button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{categorias}}" as="c" hint-placeholder-count="5">
+            <button aria-pressed="{{c.elegida}}" onClick="{{c.abrir}}" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; font-size: 14px; background: {{c.fondo}}; color: {{c.texto}}"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); background: {{c.color}}"></span>{{c.nombre}}</button>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-direction: column">
+          <sc-for list="{{opciones}}" as="o" hint-placeholder-count="3">
+            <button aria-pressed="{{o.elegida}}" onClick="{{o.elegir}}" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0; border: 0; background: transparent; text-align: left">
+              <span aria-hidden="true" style="flex: none; box-sizing: border-box; width: 20px; height: 20px; border-radius: 50%; border: {{o.borde}}"></span>
+              <span style="flex-grow: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600">{{o.nombre}}</span>
+              <span style="flex: none; font-size: 13px; color: #4F5463; font-variant-numeric: tabular-nums">{{o.avance}}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+          <button aria-label="Restar" onClick="{{menos}}" style="width: 56px; height: 56px; border: 0; border-radius: 16px; background: #EEEFF2; font-size: 20px; font-weight: 600">−</button>
+          <div aria-live="polite" style="font-family: Gabarito, sans-serif; font-weight: 600; font-size: 32px; font-variant-numeric: tabular-nums">{{cantidad}}</div>
+          <button aria-label="Sumar" onClick="{{mas}}" style="width: 56px; height: 56px; border: 0; border-radius: 16px; background: #EEEFF2; font-size: 20px; font-weight: 600">+</button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="nota" style="font-size: 14px; font-weight: 600">Nota (opcional)</label>
+          <input id="nota" type="text" style="height: 48px; box-sizing: border-box; width: 100%; padding: 0 14px; border: 1px solid #8A8F9C; border-radius: 12px; background: #FFFFFF">
+        </div>
+        <button onClick="{{guardar}}" style="height: 52px; border: 0; border-radius: 14px; background: #2347C5; color: #FFFFFF; font-weight: 600">Guardar avance</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{fiesta}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0">
+      <dc-import name="Cumplido" titulo="{{fiestaTitulo}}" detalle="{{fiestaDetalle}}" levels="{{levels}}" only="{{fiestaSector}}" fondo="{{fiestaFondo}}" on-volver="{{volver}}" hint-size="390px,844px"></dc-import>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { v: [[1200000, 20, 4], [7], [25, 14], [5, 4], [4]], c: 0, g: 0, n: 1, hoja: false, aviso: '', antes: null, fiesta: null, sonido: true };
+  }
+  componentWillUnmount() { clearTimeout(this.reloj); }
+  base() {
+    const plata = (x) => '$' + (x / 1e6).toLocaleString('es-AR', { maximumFractionDigits: 2 }) + ' M';
+    const m = (nombre, meta, uno, varios, hecho) => ({ nombre, meta, paso: 1, hecho, txt: (v) => v + ' de ' + meta + ' ' + varios, mas: (n) => n + ' ' + (n === 1 ? uno : varios) });
+    return [
+      { nombre: 'Finanzas', color: '#3DA35D', hondo: '#14532D', metas: [
+        { nombre: 'Ahorrar para emergencias', meta: 2000000, paso: 150000, hecho: 'Armaste tu fondo de emergencia', txt: (v) => plata(v) + ' de $2 M', mas: (n) => '$' + n.toLocaleString('es-AR') },
+        m('Anotar mis gastos', 52, 'semana', 'semanas', 'Anotaste tus gastos todo el año'),
+        m('Terminar de pagar la tarjeta', 6, 'cuota', 'cuotas', 'Terminaste de pagar la tarjeta')] },
+      { nombre: 'Personal', color: '#E39A12', hondo: '#6E4700', metas: [m('Leer 12 libros', 12, 'libro', 'libros', 'Leíste 12 libros')] },
+      { nombre: 'Bienestar', color: '#1593A5', hondo: '#07505C', metas: [m('Entrenar 3 veces', 52, 'semana', 'semanas', 'Entrenaste todo el año'), m('Dormir antes de las 12', 52, 'semana', 'semanas', 'Dormiste mejor todo el año')] },
+      { nombre: 'Relaciones', color: '#E0526A', hondo: '#84182D', metas: [m('Una salida de a dos por mes', 12, 'salida', 'salidas', 'Tuvieron sus 12 salidas'), m('Juntarme con amigos', 12, 'mes', 'meses', 'Viste a tus amigos todos los meses')] },
+      { nombre: 'Profesional', color: '#7B4FC9', hondo: '#43237F', metas: [m('Rendir una certificación', 5, 'paso', 'pasos', 'Rendiste la certificación')] }
+    ];
+  }
+  cuenta(v) {
+    const porMeta = { 1: 12, 2: 8, 3: 6, 4: 5 };
+    let lit = 0, total = 0;
+    this.base().forEach((c, i) => c.metas.forEach((m, j) => {
+      const k = porMeta[c.metas.length]; total += k; lit += v[i][j] >= m.meta ? k : Math.min(k - 1, Math.ceil(k * v[i][j] / m.meta - 1e-3));
+    }));
+    return { lit, total };
+  }
+  sonar(notas) {
+    if (!this.state.sonido) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      this.ac = this.ac || new AC();
+      this.ac.resume();
+      const t0 = this.ac.currentTime + 0.02;
+      notas.forEach((f, i) => {
+        [[1, 0.16, 1.4], [2.76, 0.06, 0.7], [5.4, 0.025, 0.3]].forEach(([r, g, d]) => {
+          const o = this.ac.createOscillator(), a = this.ac.createGain(), t = t0 + i * 0.13;
+          o.frequency.value = f * r;
+          a.gain.setValueAtTime(0.0001, t);
+          a.gain.exponentialRampToValueAtTime(g, t + 0.006);
+          a.gain.exponentialRampToValueAtTime(0.0001, t + d);
+          o.connect(a); a.connect(this.ac.destination);
+          o.start(t); o.stop(t + d + 0.05);
+        });
+      });
+    } catch (e) {}
+    try { navigator.vibrate && navigator.vibrate(notas.length > 2 ? [20, 60, 20, 60, 40] : 15); } catch (e) {}
+  }
+  guardar() {
+    const s = this.state, m = this.base()[s.c].metas[s.g], previo = s.v[s.c][s.g];
+    const v = s.v.map((x) => x.slice());
+    v[s.c][s.g] = Math.min(m.meta, previo + s.n * m.paso);
+    const nuevos = this.cuenta(v).lit - this.cuenta(s.v).lit;
+    const gano = v[s.c][s.g] >= m.meta && previo < m.meta;
+    this.sonar(gano ? [523, 659, 784, 1047, 1319] : nuevos > 0 ? [784, 1175] : [784]);
+    clearTimeout(this.reloj);
+    const aviso = gano ? '' : nuevos > 0 ? (nuevos === 1 ? 'Guardado: 1 vidrio nuevo' : 'Guardado: ' + nuevos + ' vidrios nuevos') : 'Avance guardado';
+    this.setState({ v, antes: s.v, hoja: false, fiesta: gano ? [s.c, s.g] : null, aviso });
+    if (!gano) this.reloj = setTimeout(() => this.setState({ aviso: '' }), 7000);
+  }
+  renderVals() {
+    const s = this.state, base = this.base(), n = this.cuenta(s.v);
+    const f = s.fiesta || [4, 0], fc = base[f[0]], fm = fc.metas[f[1]], sel = base[s.c].metas[s.g];
+    const abrir = (c) => () => this.setState({ c, g: 0, n: 1, hoja: true, aviso: '' });
+    return {
+      categorias: base.map((c, i) => ({
+        nombre: c.nombre, color: c.color, abrir: abrir(i),
+        resumen: c.nombre + ': ' + c.metas.map((m, j) => m.nombre + ', ' + m.txt(s.v[i][j])).join('; '),
+        metas: c.metas.map((m, j) => ({ pct: Math.round(100 * s.v[i][j] / m.meta) + '%' })),
+        elegida: i === s.c ? 'true' : 'false',
+        fondo: i === s.c ? '#17181C' : '#EEEFF2', texto: i === s.c ? '#FFFFFF' : '#17181C'
+      })),
+      opciones: base[s.c].metas.map((m, j) => ({
+        nombre: m.nombre, avance: m.txt(s.v[s.c][j]), elegida: j === s.g ? 'true' : 'false',
+        borde: j === s.g ? '6px solid #2347C5' : '1.5px solid #8A8F9C',
+        elegir: () => this.setState({ g: j, n: 1 })
+      })),
+      levels: base.map((c, i) => c.metas.map((m, j) => (s.v[i][j] / m.meta).toFixed(4)).join(',')).join('|'),
+      total: n.lit + ' de ' + n.total,
+      hoja: s.hoja, cantidad: '+' + sel.mas(s.n * sel.paso),
+      abrirPrimero: () => this.setState({ hoja: true, n: 1, aviso: '' }),
+      cerrar: () => this.setState({ hoja: false }),
+      menos: () => this.setState({ n: Math.max(1, s.n - 1) }),
+      mas: () => this.setState({ n: Math.min(12, s.n + 1) }),
+      guardar: () => this.guardar(),
+      hayAviso: !!s.aviso, aviso: s.aviso,
+      deshacer: () => this.setState({ v: s.antes || s.v, aviso: '' }),
+      fiesta: !!s.fiesta, fiestaTitulo: fm.hecho,
+      fiestaDetalle: fc.metas.length === 1 ? fc.nombre + ' quedó completa.' : 'Encendiste todo su tramo de ' + fc.nombre + '.',
+      fiestaSector: f.join('.'), fiestaFondo: fc.hondo,
+      volver: () => this.setState({ fiesta: null }),
+      toggleSonido: () => this.setState({ sonido: !s.sonido }),
+      sonidoLabel: s.sonido ? 'Silenciar sonidos' : 'Activar sonidos',
+      ondas: s.sonido ? 'M13 7.5a3.5 3.5 0 0 1 0 5M15 5a7 7 0 0 1 0 10' : 'M13.5 8l4 4M17.5 8l-4 4'
+    };
+  }
+}
+</script>
+</body>
+</html>

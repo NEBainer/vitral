@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Sonidos de Vitral</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;color:#17181c;max-width:560px;margin:40px auto;padding:0 20px}
+h1{font-size:32px;margin:0 0 24px}
+section{padding:12px 0;border-bottom:1px solid #e6e8ec}
+h2{font-size:16px;margin:0}
+p{margin:0 0 8px;font-size:14px;color:#4f5463}
+audio{width:100%}
+</style>
+<h1>Sonidos de Vitral</h1>
+<main></main>
+<script>
+const s = [
+  ['avance', 'Avance guardado', 'Sin vidrio nuevo'],
+  ['vidrio-finanzas', 'Vidrio de Finanzas', 'Do'],
+  ['vidrio-personal', 'Vidrio de Personal', 'Re'],
+  ['vidrio-bienestar', 'Vidrio de Bienestar', 'Mi'],
+  ['vidrio-relaciones', 'Vidrio de Relaciones', 'Sol'],
+  ['vidrio-profesional', 'Vidrio de Profesional', 'La'],
+  ['objetivo-cumplido', 'Objetivo cumplido', 'Celebración'],
+  ['cierre-de-ano', 'Cierre de año', 'Las cinco notas juntas'],
+  ['deshacer', 'Deshacer', 'Baja en vez de subir'],
+];
+document.querySelector('main').innerHTML = s.map(([a, t, d]) =>
+  `<section><h2>${t}</h2><p>${d}</p><audio controls src="../public/sonidos/${a}.mp3" aria-label="${t}"></audio></section>`).join('');
+</script>
+</html>

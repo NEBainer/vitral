@@ -1,0 +1,13 @@
+main {
+  /* La barra es fija: se le reserva el lugar para que no tape el final. */
+  padding: calc(var(--e-seccion) + env(safe-area-inset-top)) var(--margen)
+    calc(var(--alto-barra) + env(safe-area-inset-bottom) + var(--e-seccion));
+}
+
+@media (min-width: 1024px) {
+  main {
+    max-width: calc(var(--ancho-lateral) + var(--ancho-contenido));
+    padding: calc(var(--e-seccion) * 2);
+    padding-left: calc(var(--ancho-lateral) + var(--e-seccion) * 2);
+  }
+}
