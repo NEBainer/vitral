@@ -1,0 +1,60 @@
+main {
+  max-width: calc(var(--ancho-formulario) + var(--margen) * 2);
+  margin: 0 auto;
+  padding: calc(var(--e-seccion) * 2 + env(safe-area-inset-top)) var(--margen) var(--e-seccion);
+}
+
+form {
+  display: grid;
+  gap: var(--e-seccion);
+  margin-top: var(--e-seccion);
+}
+
+.campo {
+  display: grid;
+  gap: var(--e-relacionado);
+}
+
+label {
+  font-size: var(--t-ayuda);
+  font-weight: var(--peso-fuerte);
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  height: var(--alto-boton);
+  padding: 0 var(--e-grupo);
+  border: var(--borde) solid var(--borde-campo);
+  border-radius: var(--radio-boton);
+  background: var(--fondo);
+}
+
+input[aria-invalid='true'] {
+  border-color: var(--peligro);
+}
+
+.clave {
+  position: relative;
+}
+
+.clave input {
+  /* Deja lugar para "Mostrar", que va encima del campo. */
+  padding-right: calc(var(--tacto-min) * 2);
+}
+
+.clave button {
+  position: absolute;
+  inset: var(--e-minimo) var(--e-grupo) var(--e-minimo) auto;
+}
+
+.error {
+  color: var(--peligro);
+  font-size: var(--t-ayuda);
+}
+
+@media (min-width: 1024px) {
+  main {
+    padding-top: 20vh;
+  }
+}

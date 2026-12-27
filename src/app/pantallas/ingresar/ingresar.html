@@ -1,0 +1,62 @@
+<main>
+  <h1>Vitral</h1>
+  <!-- novalidate: los mensajes son nuestros, no los del navegador. -->
+  <form [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+    <div class="campo">
+      <label for="mail">Mail</label>
+      <input
+        id="mail"
+        type="email"
+        formControlName="mail"
+        autocomplete="username"
+        autocapitalize="none"
+        [attr.aria-invalid]="falla('mail')"
+        [attr.aria-describedby]="falla('mail') ? 'error-mail' : null"
+      />
+      @if (falla('mail')) {
+        <p id="error-mail" class="error">
+          {{
+            formulario.controls.mail.hasError('required')
+              ? 'Escribí tu mail.'
+              : 'Revisá el mail: tiene que ser como ana@ejemplo.com.'
+          }}
+        </p>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="clave">Contraseña</label>
+      <div class="clave">
+        <input
+          id="clave"
+          [type]="claveVisible() ? 'text' : 'password'"
+          formControlName="clave"
+          autocomplete="current-password"
+          autocapitalize="none"
+          [attr.aria-invalid]="falla('clave')"
+          [attr.aria-describedby]="falla('clave') ? 'error-clave' : null"
+        />
+        <button
+          appBoton
+          variante="texto"
+          type="button"
+          [attr.aria-label]="claveVisible() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+          (click)="claveVisible.set(!claveVisible())"
+        >
+          {{ claveVisible() ? 'Ocultar' : 'Mostrar' }}
+        </button>
+      </div>
+      @if (falla('clave')) {
+        <p id="error-clave" class="error">Escribí tu contraseña.</p>
+      }
+    </div>
+
+    @if (error(); as mensaje) {
+      <p class="error" role="alert">{{ mensaje }}</p>
+    }
+
+    <button appBoton type="submit" [disabled]="enviando()">
+      {{ enviando() ? 'Ingresando…' : 'Ingresar' }}
+    </button>
+  </form>
+</main>

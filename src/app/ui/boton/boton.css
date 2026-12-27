@@ -1,0 +1,36 @@
+:host {
+  min-height: var(--tacto-min);
+  border: 0;
+  border-radius: var(--radio-boton);
+  font-weight: var(--peso-fuerte);
+  cursor: pointer;
+}
+
+:host(.primario) {
+  width: 100%;
+  min-height: var(--alto-boton);
+  padding: 0 var(--e-grupo);
+  background: var(--acento);
+  color: var(--fondo);
+}
+
+:host(.texto) {
+  padding: 0;
+  background: none;
+  color: var(--acento);
+}
+
+:host(:disabled) {
+  cursor: default;
+  opacity: 0.7;
+}
+
+@media (hover: hover) {
+  :host(.primario:hover:enabled) {
+    background: var(--acento-fuerte);
+  }
+
+  :host(.texto:hover:enabled) {
+    text-decoration: underline;
+  }
+}

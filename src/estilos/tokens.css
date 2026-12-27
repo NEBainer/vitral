@@ -8,6 +8,7 @@
   --linea: #e6e8ec;
   --borde-campo: #8a8f9c;
   --acento: #2347c5;
+  --acento-fuerte: #1b389d; /* botón primario con el mouse encima */
   --acento-suave: #eef1fc;
   --peligro: #b42318; /* solo errores y acciones destructivas */
 
@@ -72,6 +73,7 @@
   --alto-barra: 68px; /* sin contar el área segura del iPhone */
   --ancho-lateral: 220px;
   --ancho-contenido: 1040px;
+  --ancho-formulario: 400px;
 
   /* Movimiento */
   --entra: cubic-bezier(0.2, 0.8, 0.2, 1);

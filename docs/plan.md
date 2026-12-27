@@ -9,10 +9,10 @@ Una etapa por vez. Cada una termina con algo que se puede usar y probar. Marcá 
 - [x] Barra inferior con tres rutas: Este año, Objetivos, Años. En pantallas anchas pasa a ser lateral.
 
 ## 1. Entrar
-- [ ] Migración aplicada en Supabase.
+- [x] Migración aplicada en Supabase.
 - [ ] Ingreso con mail y contraseña, sesión persistente y guard en las rutas.
-- [ ] Estados de cargando y error con mensajes claros en español.
-- [ ] Cerrar sesión.
+- [x] Estados de cargando y error con mensajes claros en español.
+- [x] Cerrar sesión.
 
 Mail y contraseña, no link mágico: en iPhone el link abre el navegador y la sesión no queda en la app instalada.
 

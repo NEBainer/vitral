@@ -4,11 +4,18 @@ import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { appConfig } from './app.config';
+import { SUPABASE } from './datos/supabase';
+import { SESION_DE_PRUEBA, SupabaseFalso } from './datos/supabase-falso';
 
 describe('base de la app', () => {
   beforeEach(() => {
     // Se usa la configuración real: si falta un provider, el test lo detecta.
-    TestBed.configureTestingModule({ providers: appConfig.providers });
+    TestBed.configureTestingModule({
+      providers: [
+        ...appConfig.providers,
+        { provide: SUPABASE, useValue: new SupabaseFalso(SESION_DE_PRUEBA) },
+      ],
+    });
   });
 
   const abrir = async (ruta: string) => {

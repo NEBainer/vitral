@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  margin-top: var(--e-seccion);
+  padding-top: var(--e-grupo);
+  border-top: var(--borde) solid var(--linea);
+}
+
+p {
+  color: var(--tinta-suave);
+  font-size: var(--t-ayuda);
+  overflow-wrap: anywhere;
+}
+
+.error {
+  color: var(--peligro);
+}

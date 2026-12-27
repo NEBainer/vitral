@@ -1,11 +1,19 @@
 import { Routes } from '@angular/router';
+import { conSesion, sinSesion } from './datos/guards';
 import { Marco } from './ui/marco/marco';
 
 export const routes: Routes = [
   {
+    path: 'ingresar',
+    title: 'Ingresar | Vitral',
+    canActivate: [sinSesion],
+    loadComponent: () => import('./pantallas/ingresar/ingresar').then((m) => m.Ingresar),
+  },
+  {
     // Las pantallas sin barra (ingresar, alta, detalle) van fuera de este grupo.
     path: '',
     component: Marco,
+    canActivate: [conSesion],
     children: [
       {
         path: '',
