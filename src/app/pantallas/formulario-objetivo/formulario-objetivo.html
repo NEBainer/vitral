@@ -1,0 +1,407 @@
+<main>
+  <header>
+    <button
+      class="volver"
+      type="button"
+      [attr.aria-label]="pasoActual() === 2 ? 'Volver al paso 1' : 'Volver a objetivos'"
+      (click)="volver()"
+    >
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" /></svg>
+    </button>
+    <h1 tabindex="-1">{{ id() ? 'Editar objetivo' : 'Nuevo objetivo' }}</h1>
+    <span class="paso">Paso {{ pasoActual() }} de 2</span>
+  </header>
+
+  @if (original.isLoading()) {
+    <p class="estado" role="status">Cargando objetivo…</p>
+  } @else if (original.error(); as falla) {
+    <div class="estado">
+      <p role="alert">{{ falla.message }}</p>
+      <button appBoton variante="neutro" type="button" (click)="original.reload()">
+        Probar de nuevo
+      </button>
+    </div>
+  } @else if (id() && !editado()) {
+    <div class="estado">
+      <p>Este objetivo no existe o ya lo borraste.</p>
+      <a appBoton routerLink="/objetivos">Ver objetivos</a>
+    </div>
+  } @else {
+    <form novalidate (submit)="seguir($event)">
+      @if (pasoActual() === 1) {
+        <div class="campos">
+          @if (!id() && anios.length > 1) {
+            <app-segmentos
+              leyenda="¿Para qué año?"
+              [opciones]="anios"
+              [valor]="borrador().anio"
+              (valorChange)="elegirAnio($event)"
+            />
+          }
+
+          <fieldset
+            [attr.data-falla]="falla('categoria') ? '' : null"
+            [attr.aria-describedby]="falla('categoria') ? 'categoria-error' : null"
+          >
+            <legend>Categoría</legend>
+            <div class="chips">
+              @for (c of categorias(); track c.valor) {
+                <label class="chip">
+                  <input
+                    type="radio"
+                    name="categoria"
+                    class="solo-lector"
+                    [value]="c.valor"
+                    [checked]="borrador().categoria === c.valor"
+                    [disabled]="c.llena"
+                    (change)="poner({ categoria: c.valor })"
+                  />
+                  <span>
+                    <span
+                      class="rombo"
+                      aria-hidden="true"
+                      [style.background]="'var(--vidrio-' + c.valor + '-1)'"
+                    ></span>
+                    {{ c.nombre }}
+                  </span>
+                </label>
+              }
+            </div>
+            @if (llenas()) {
+              <p class="ayuda debajo">Con {{ maximo }} objetivos, el máximo: {{ llenas() }}.</p>
+            }
+            @if (falla('categoria'); as mensaje) {
+              <p class="error debajo" id="categoria-error">{{ mensaje }}</p>
+            }
+          </fieldset>
+
+          <div class="campo">
+            <label for="titulo">¿Qué querés lograr?</label>
+            <input
+              id="titulo"
+              type="text"
+              maxlength="120"
+              autocomplete="off"
+              [value]="borrador().titulo"
+              [attr.aria-invalid]="!!falla('titulo')"
+              aria-describedby="titulo-error"
+              (input)="poner({ titulo: texto($event) })"
+              (blur)="tocar('titulo')"
+            />
+            <p class="error" id="titulo-error">{{ falla('titulo') }}</p>
+            <div role="status">
+              @if (negativo()) {
+                <div class="sugerencia">
+                  <p>
+                    Suele salir mejor si decís qué vas a hacer, no qué vas a dejar. Por ejemplo:
+                    <strong>{{ ejemplo }}</strong>
+                  </p>
+                  <button appBoton variante="texto" type="button" (click)="usarEjemplo()">
+                    Usar esta frase
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="por-que">¿Por qué te importa? (opcional)</label>
+            <textarea
+              id="por-que"
+              rows="2"
+              maxlength="500"
+              aria-describedby="por-que-ayuda"
+              [value]="borrador().porQue"
+              (input)="poner({ porQue: texto($event) })"
+            ></textarea>
+            <p class="ayuda" id="por-que-ayuda">Te lo mostramos cuando lo cumplas.</p>
+          </div>
+
+          @if (id()) {
+            <button
+              appBoton
+              class="eliminar"
+              variante="texto-peligro"
+              type="button"
+              (click)="confirmarBorrado()"
+            >
+              Eliminar objetivo
+            </button>
+          }
+        </div>
+      } @else {
+        <div class="campos">
+          <h2>{{ borrador().titulo }}</h2>
+
+          <div>
+            <app-segmentos
+              leyenda="¿Cómo lo vas a medir?"
+              [opciones]="tipos"
+              [deshabilitado]="tipoFijo()"
+              [valor]="borrador().tipo"
+              (valorChange)="elegirTipo($event)"
+            />
+            @if (tipoFijo()) {
+              <p class="ayuda debajo">Ya tiene avances, así que no se puede cambiar.</p>
+            }
+          </div>
+
+          @switch (borrador().tipo) {
+            @case ('cantidad') {
+              <div class="par">
+                <div class="campo">
+                  <label for="meta">¿A cuánto querés llegar?</label>
+                  <input
+                    id="meta"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    [value]="borrador().meta"
+                    [attr.aria-invalid]="!!falla('meta')"
+                    aria-describedby="meta-error"
+                    (input)="poner({ meta: texto($event) })"
+                    (blur)="tocar('meta')"
+                  />
+                </div>
+                <div class="campo">
+                  <label for="unidad">¿De qué? (opcional)</label>
+                  <input
+                    id="unidad"
+                    type="text"
+                    maxlength="30"
+                    placeholder="libros, km, $"
+                    [value]="borrador().unidad"
+                    (input)="poner({ unidad: texto($event) })"
+                  />
+                </div>
+                <p class="error" id="meta-error">{{ falla('meta') }}</p>
+              </div>
+            }
+            @case ('frecuencia') {
+              <div class="campo">
+                <label for="veces">¿Cada cuánto?</label>
+                <div class="linea">
+                  <input
+                    id="veces"
+                    class="corto"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    [value]="borrador().veces"
+                    [attr.aria-invalid]="!!falla('veces')"
+                    aria-describedby="veces-error"
+                    (input)="poner({ veces: texto($event) })"
+                    (blur)="tocar('veces')"
+                  />
+                  <span>veces por</span>
+                  <app-segmentos
+                    class="crece"
+                    leyenda="Período"
+                    [ocultarLeyenda]="true"
+                    [opciones]="periodos"
+                    [valor]="borrador().periodo"
+                    (valorChange)="poner({ periodo: $event ?? 'semana', periodos: null })"
+                  />
+                </div>
+                <p class="error" id="veces-error">{{ falla('veces') }}</p>
+              </div>
+              <div class="campo">
+                <label for="periodos">
+                  ¿Durante
+                  {{ borrador().periodo === 'semana' ? 'cuántas semanas' : 'cuántos meses' }}?
+                </label>
+                <input
+                  id="periodos"
+                  class="corto"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  [value]="cuantosPeriodos()"
+                  [attr.aria-invalid]="!!falla('periodos')"
+                  aria-describedby="periodos-ayuda periodos-error"
+                  (input)="poner({ periodos: texto($event) })"
+                  (blur)="tocar('periodos')"
+                />
+                <p class="ayuda" id="periodos-ayuda">
+                  Es una sugerencia que deja margen para descansar.
+                </p>
+                <p class="error" id="periodos-error">{{ falla('periodos') }}</p>
+              </div>
+            }
+            @case ('cambio') {
+              <div class="tres">
+                <div class="campo">
+                  <label for="inicial">De</label>
+                  <input
+                    id="inicial"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    [value]="borrador().inicial"
+                    [attr.aria-invalid]="!!falla('inicial')"
+                    aria-describedby="cambio-error"
+                    (input)="poner({ inicial: texto($event) })"
+                    (blur)="tocar('inicial')"
+                  />
+                </div>
+                <div class="campo">
+                  <label for="meta">A</label>
+                  <input
+                    id="meta"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    [value]="borrador().meta"
+                    [attr.aria-invalid]="!!falla('meta')"
+                    aria-describedby="cambio-error"
+                    (input)="poner({ meta: texto($event) })"
+                    (blur)="tocar('meta')"
+                  />
+                </div>
+                <div class="campo">
+                  <label for="unidad">¿De qué? (opcional)</label>
+                  <input
+                    id="unidad"
+                    type="text"
+                    maxlength="30"
+                    placeholder="kg, minutos"
+                    [value]="borrador().unidad"
+                    (input)="poner({ unidad: texto($event) })"
+                  />
+                </div>
+                <p class="error" id="cambio-error">{{ falla('inicial') || falla('meta') }}</p>
+              </div>
+            }
+            @case ('pasos') {
+              <fieldset [attr.data-falla]="falla('pasos') ? '' : null">
+                <legend>¿Cuáles son los pasos?</legend>
+                <ol>
+                  @for (p of borrador().pasos; track p.id; let i = $index) {
+                    <li class="campo">
+                      <input
+                        type="text"
+                        maxlength="120"
+                        autocomplete="off"
+                        [id]="'paso-' + p.id"
+                        [attr.aria-label]="'Paso ' + (i + 1)"
+                        [value]="p.titulo"
+                        (input)="escribirPaso(p.id, texto($event))"
+                        (keydown.enter)="enterEnPaso($event)"
+                      />
+                      <button
+                        appBoton
+                        variante="texto"
+                        type="button"
+                        [attr.aria-label]="'Quitar paso ' + (i + 1)"
+                        (click)="quitarPaso(p.id)"
+                      >
+                        Quitar
+                      </button>
+                    </li>
+                  }
+                </ol>
+                <button
+                  appBoton
+                  id="agregar-paso"
+                  variante="texto"
+                  type="button"
+                  (click)="agregarPaso()"
+                >
+                  Agregar paso
+                </button>
+                <p class="error">{{ falla('pasos') }}</p>
+              </fieldset>
+            }
+          }
+
+          <div class="grupo">
+            <app-segmentos
+              leyenda="¿Hasta cuándo?"
+              [opciones]="plazos()"
+              [valor]="plazo()"
+              (valorChange)="elegirPlazo($event)"
+            />
+            @if (plazo() === 'otra') {
+              <div class="campo">
+                <label for="termina">Termina el</label>
+                <input
+                  id="termina"
+                  type="date"
+                  [min]="borrador().empiezaEn"
+                  [max]="borrador().anio + '-12-31'"
+                  [value]="borrador().terminaEn"
+                  [attr.aria-invalid]="!!falla('terminaEn')"
+                  aria-describedby="termina-error"
+                  (change)="poner({ terminaEn: texto($event) })"
+                  (blur)="tocar('terminaEn')"
+                />
+              </div>
+            }
+            <p class="error" id="termina-error">{{ falla('terminaEn') }}</p>
+          </div>
+
+          <div class="campo">
+            <label for="empieza">¿Cuándo empieza?</label>
+            <input
+              id="empieza"
+              type="date"
+              [min]="borrador().anio + '-01-01'"
+              [max]="borrador().anio + '-12-31'"
+              [value]="borrador().empiezaEn"
+              [attr.aria-invalid]="!!falla('empiezaEn')"
+              aria-describedby="empieza-error"
+              (change)="poner({ empiezaEn: texto($event) })"
+              (blur)="tocar('empiezaEn')"
+            />
+            <p class="error" id="empieza-error">{{ falla('empiezaEn') }}</p>
+          </div>
+
+          <div>
+            <app-segmentos
+              leyenda="¿Qué tan posible lo ves?"
+              [opciones]="dificultades"
+              [valor]="borrador().dificultad"
+              (valorChange)="poner({ dificultad: $event })"
+            />
+            <p class="ayuda debajo" role="status">{{ consejo() }}</p>
+          </div>
+        </div>
+      }
+
+      <div class="pie">
+        <div class="smart" role="img" [attr.aria-label]="'Letras SMART listas: ' + smartListas()">
+          @for (l of letras(); track l.letra) {
+            <div [class.listo]="l.listo">
+              <span class="letra">{{ l.letra }}</span>
+              <span class="nombre">{{ l.nombre }}</span>
+            </div>
+          }
+        </div>
+        @if (error(); as mensaje) {
+          <p class="error" role="alert">{{ mensaje }}</p>
+        }
+        <button appBoton type="submit" [disabled]="guardando()">
+          @if (guardando()) {
+            Guardando…
+          } @else if (pasoActual() === 1) {
+            Definir la meta
+          } @else {
+            {{ id() ? 'Guardar cambios' : 'Crear objetivo' }}
+          }
+        </button>
+      </div>
+    </form>
+
+    @if (id()) {
+      <app-confirmar
+        titulo="¿Eliminar objetivo?"
+        accion="Eliminar"
+        accionEnCurso="Eliminando…"
+        [detalle]="perdida()"
+        [ocupado]="borrando()"
+        [error]="errorBorrar()"
+        (confirmado)="borrar()"
+      />
+    }
+  }
+</main>

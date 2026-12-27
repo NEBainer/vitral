@@ -2,6 +2,7 @@
 @import '@fontsource/figtree/400.css';
 @import '@fontsource/figtree/600.css';
 @import './estilos/tokens.css';
+@import './estilos/campos.css';
 
 *,
 *::before,

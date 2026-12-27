@@ -1,23 +1,47 @@
 :host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: var(--tacto-min);
   border: 0;
   border-radius: var(--radio-boton);
   font-weight: var(--peso-fuerte);
+  text-decoration: none;
   cursor: pointer;
 }
 
-:host(.primario) {
+:host(.primario),
+:host(.neutro),
+:host(.peligro) {
   width: 100%;
   min-height: var(--alto-boton);
   padding: 0 var(--e-grupo);
+}
+
+:host(.primario) {
   background: var(--acento);
   color: var(--fondo);
 }
 
-:host(.texto) {
+:host(.neutro) {
+  background: var(--superficie);
+  color: var(--tinta);
+}
+
+:host(.peligro) {
+  background: var(--peligro);
+  color: var(--fondo);
+}
+
+:host(.texto),
+:host(.texto-peligro) {
   padding: 0;
   background: none;
   color: var(--acento);
+}
+
+:host(.texto-peligro) {
+  color: var(--peligro);
 }
 
 :host(:disabled) {
@@ -26,11 +50,16 @@
 }
 
 @media (hover: hover) {
-  :host(.primario:hover:enabled) {
+  :host(.primario:hover:not(:disabled)) {
     background: var(--acento-fuerte);
   }
 
-  :host(.texto:hover:enabled) {
+  :host(.neutro:hover:not(:disabled)) {
+    background: var(--linea);
+  }
+
+  :host(.texto:hover:not(:disabled)),
+  :host(.texto-peligro:hover:not(:disabled)) {
     text-decoration: underline;
   }
 }

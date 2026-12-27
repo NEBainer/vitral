@@ -2,12 +2,27 @@ import { Routes } from '@angular/router';
 import { conSesion, sinSesion } from './datos/guards';
 import { Marco } from './ui/marco/marco';
 
+const formularioObjetivo = () =>
+  import('./pantallas/formulario-objetivo/formulario-objetivo').then((m) => m.FormularioObjetivo);
+
 export const routes: Routes = [
   {
     path: 'ingresar',
     title: 'Ingresar | Vitral',
     canActivate: [sinSesion],
     loadComponent: () => import('./pantallas/ingresar/ingresar').then((m) => m.Ingresar),
+  },
+  {
+    path: 'objetivos/nuevo',
+    title: 'Nuevo objetivo | Vitral',
+    canActivate: [conSesion],
+    loadComponent: formularioObjetivo,
+  },
+  {
+    path: 'objetivos/:id/editar',
+    title: 'Editar objetivo | Vitral',
+    canActivate: [conSesion],
+    loadComponent: formularioObjetivo,
   },
   {
     // Las pantallas sin barra (ingresar, alta, detalle) van fuera de este grupo.

@@ -1,0 +1,241 @@
+main {
+  display: flex;
+  flex-direction: column;
+  max-width: calc(var(--ancho-lectura) + var(--margen) * 2);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(var(--e-grupo) + env(safe-area-inset-top)) var(--margen) 0;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: var(--e-minimo);
+}
+
+h1 {
+  flex: 1;
+  font-size: var(--t-titulo);
+}
+
+h1:focus {
+  outline: none;
+}
+
+h2 {
+  overflow-wrap: anywhere;
+}
+
+.volver {
+  display: grid;
+  place-items: center;
+  width: var(--tacto-min);
+  height: var(--tacto-min);
+  /* La flecha se alinea con el texto; el área tocable sobresale. */
+  margin-left: calc(var(--e-relacionado) * -1.5);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-chip);
+  background: none;
+  cursor: pointer;
+}
+
+.volver svg {
+  width: var(--icono);
+  height: var(--icono);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.paso {
+  color: var(--tinta-suave);
+  font-size: var(--t-meta);
+}
+
+.estado,
+.grupo {
+  display: grid;
+  gap: var(--e-grupo);
+}
+
+.estado {
+  margin-top: var(--e-seccion);
+}
+
+form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.campos {
+  display: grid;
+  gap: var(--e-seccion);
+  padding-block: var(--e-grupo) var(--e-seccion);
+}
+
+/* Los errores ocupan lugar solo cuando hay algo que decir. */
+.error:empty {
+  display: none;
+}
+
+.debajo {
+  margin-top: var(--e-relacionado);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-relacionado);
+}
+
+.chip {
+  position: relative;
+}
+
+.chip > span {
+  display: flex;
+  align-items: center;
+  gap: var(--e-relacionado);
+  min-height: var(--tacto-min);
+  padding: 0 var(--e-grupo);
+  border-radius: var(--radio-chip);
+  background: var(--superficie);
+  font-size: var(--t-ayuda);
+  cursor: pointer;
+}
+
+.chip input:checked + span {
+  background: var(--tinta);
+  color: var(--fondo);
+}
+
+.chip input:focus-visible + span {
+  outline: var(--foco) solid var(--acento);
+  outline-offset: var(--foco);
+}
+
+.chip input:disabled + span {
+  background: none;
+  color: var(--tinta-suave);
+  text-decoration: line-through;
+  cursor: default;
+}
+
+.sugerencia {
+  padding: var(--e-relacionado) var(--e-grupo) 0;
+  border-radius: var(--radio-chip);
+  background: var(--acento-suave);
+  font-size: var(--t-ayuda);
+}
+
+.sugerencia strong {
+  font-weight: var(--peso-fuerte);
+}
+
+.eliminar {
+  justify-self: start;
+}
+
+.par,
+.tres {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: var(--e-relacionado) var(--e-grupo);
+}
+
+.tres {
+  grid-template-columns: 1fr 1fr 2fr;
+}
+
+.par > .error,
+.tres > .error {
+  grid-column: 1 / -1;
+}
+
+.linea {
+  display: flex;
+  align-items: center;
+  gap: var(--e-relacionado);
+}
+
+.campo .corto {
+  flex: none;
+  width: calc(var(--tacto-min) * 2);
+}
+
+.crece {
+  flex: 1;
+}
+
+ol {
+  display: grid;
+  gap: var(--e-relacionado);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li.campo {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--e-grupo);
+}
+
+.pie {
+  display: grid;
+  gap: var(--e-grupo);
+  margin-top: auto;
+  padding-block: var(--e-grupo) calc(var(--e-seccion) + env(safe-area-inset-bottom));
+}
+
+.smart {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--e-minimo);
+}
+
+.smart > div {
+  display: grid;
+  justify-items: center;
+  gap: var(--e-minimo);
+}
+
+.letra {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--alto-letra);
+  border: var(--plomo-letra) solid var(--plomo);
+  border-radius: var(--e-relacionado);
+  background: var(--vidrio-apagado-3);
+  font-family: var(--fuente-titulo);
+  font-weight: var(--peso-fuerte);
+  transition: background var(--dur-vidrio) var(--entra);
+}
+
+.listo .letra {
+  background: var(--vidrio-finanzas-3);
+}
+
+.nombre {
+  color: var(--tinta-suave);
+  font-size: var(--t-smart);
+}
+
+@media (hover: hover) {
+  .volver:hover {
+    background: var(--superficie);
+  }
+}
+
+@media (min-width: 1024px) {
+  main {
+    min-height: 0;
+    padding-top: calc(var(--e-seccion) * 2);
+  }
+}

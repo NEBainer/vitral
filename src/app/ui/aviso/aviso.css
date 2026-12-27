@@ -1,0 +1,26 @@
+/* Por encima de la barra y del botón principal, sin taparlos. */
+div {
+  position: fixed;
+  right: var(--margen);
+  bottom: calc(
+    var(--alto-barra) + var(--alto-boton) + var(--e-seccion) * 2 + env(safe-area-inset-bottom)
+  );
+  left: var(--margen);
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+p {
+  padding: var(--e-grupo);
+  border-radius: var(--radio-boton);
+  background: var(--tinta);
+  color: var(--fondo);
+}
+
+@media (min-width: 1024px) {
+  div {
+    bottom: var(--e-seccion);
+  }
+}

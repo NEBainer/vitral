@@ -1,0 +1,74 @@
+/* Campos de formulario, iguales en toda la app. */
+.campo {
+  display: grid;
+  gap: var(--e-relacionado);
+}
+
+.campo > label,
+fieldset > legend {
+  font-size: var(--t-ayuda);
+  font-weight: var(--peso-fuerte);
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  min-width: 0;
+  height: var(--alto-boton);
+  padding: 0 var(--e-grupo);
+  border: var(--borde) solid var(--borde-campo);
+  border-radius: var(--radio-boton);
+  background: var(--fondo);
+}
+
+.campo textarea {
+  height: auto;
+  padding-block: var(--e-relacionado);
+  resize: vertical;
+}
+
+.campo [aria-invalid='true'] {
+  border-color: var(--peligro);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+fieldset > legend {
+  margin-bottom: var(--e-relacionado);
+  padding: 0;
+}
+
+.ayuda {
+  color: var(--tinta-suave);
+  font-size: var(--t-ayuda);
+}
+
+.error {
+  color: var(--peligro);
+  font-size: var(--t-ayuda);
+}
+
+/* Lo lee un lector de pantalla, pero no se ve. */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Marca de categoría: un rombo de vidrio chico. */
+.rombo {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}

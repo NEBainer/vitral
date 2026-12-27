@@ -17,10 +17,10 @@ Una etapa por vez. Cada una termina con algo que se puede usar y probar. Marcá 
 Mail y contraseña, no link mágico: en iPhone el link abre el navegador y la sesión no queda en la app instalada.
 
 ## 2. Objetivos
-- [ ] Alta en dos pasos con los cuatro tipos y las letras SMART.
-- [ ] Lista por categoría, edición y borrado con confirmación que diga cuántos avances se pierden.
-- [ ] El quinto objetivo de una categoría se evita en la interfaz, y el error `LIMITE_CATEGORIA` de la base muestra un mensaje entendible.
-- [ ] Estado vacío que invite a crear el primero.
+- [x] Alta en dos pasos con los cuatro tipos y las letras SMART.
+- [x] Lista por categoría, edición y borrado con confirmación que diga cuántos avances se pierden.
+- [x] El quinto objetivo de una categoría se evita en la interfaz, y el error `LIMITE_CATEGORIA` de la base muestra un mensaje entendible.
+- [x] Estado vacío que invite a crear el primero.
 
 ## 3. Vitral y avances
 - [ ] Componente `vitral` que dibuja con `construirVitral()`. Se reutiliza en inicio, celebración, cierre y años.

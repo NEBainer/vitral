@@ -1,0 +1,48 @@
+/* Hoja desde abajo en el celular; diálogo centrado en pantallas anchas. */
+dialog {
+  width: 100%;
+  max-width: 100%;
+  margin: auto 0 0;
+  padding: var(--e-seccion) var(--margen) calc(var(--e-seccion) + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: var(--radio-hoja) var(--radio-hoja) 0 0;
+  color: var(--tinta);
+}
+
+dialog[open] {
+  animation: subir var(--dur-hoja) var(--entra);
+}
+
+dialog::backdrop {
+  background: var(--velo);
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+p {
+  margin-top: var(--e-relacionado);
+}
+
+.acciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--e-relacionado);
+  margin-top: var(--e-seccion);
+}
+
+@media (min-width: 1024px) {
+  dialog {
+    max-width: var(--ancho-hoja);
+    margin: auto;
+    padding: var(--e-seccion);
+    border-radius: var(--radio-hoja);
+  }
+
+  dialog[open] {
+    animation: none;
+  }
+}

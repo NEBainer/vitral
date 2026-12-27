@@ -51,6 +51,7 @@
   --t-cuerpo: 1rem;
   --t-ayuda: 0.875rem;
   --t-meta: 0.8125rem;
+  --t-smart: 0.75rem;
   --peso-normal: 400;
   --peso-fuerte: 600;
 
@@ -59,6 +60,7 @@
   --e-grupo: 16px;
   --e-seccion: 24px;
   --margen: 20px;
+  --radio-interior: 10px;
   --radio-chip: 12px;
   --radio-boton: 14px;
   --radio-hoja: 24px;
@@ -74,6 +76,11 @@
   --ancho-lateral: 220px;
   --ancho-contenido: 1040px;
   --ancho-formulario: 400px;
+  --ancho-lectura: 560px;
+  --ancho-hoja: 480px;
+  --alto-letra: 36px; /* cuadros SMART */
+  --plomo-letra: 2.5px;
+  --velo: rgb(23 24 28 / 50%); /* detrás de hojas y diálogos */
 
   /* Movimiento */
   --entra: cubic-bezier(0.2, 0.8, 0.2, 1);

@@ -1,0 +1,84 @@
+<h1>Objetivos</h1>
+
+@if (anios.length > 1) {
+  <app-segmentos
+    class="anios"
+    leyenda="Año"
+    [ocultarLeyenda]="true"
+    [opciones]="anios"
+    [valor]="elegido()"
+    (valorChange)="elegirAnio($event)"
+  />
+}
+
+@if (objetivos.isLoading()) {
+  <p class="estado" role="status">Cargando objetivos…</p>
+} @else if (objetivos.error(); as error) {
+  <div class="estado">
+    <p role="alert">{{ error.message }}</p>
+    <button appBoton variante="neutro" type="button" (click)="objetivos.reload()">
+      Probar de nuevo
+    </button>
+  </div>
+} @else if (vacio()) {
+  <div class="estado">
+    <h2>Todavía no hay objetivos para {{ elegido() }}</h2>
+    <p>
+      Acá vas a verlos por categoría: finanzas, personal, bienestar, relaciones y profesional. Con
+      uno alcanza para empezar.
+    </p>
+    <a appBoton routerLink="/objetivos/nuevo" [queryParams]="{ anio: elegido() }">
+      Crear el primero
+    </a>
+  </div>
+} @else {
+  <div class="categorias">
+    @for (grupo of grupos(); track grupo.categoria) {
+      <section [attr.aria-labelledby]="'cat-' + grupo.categoria">
+        <header>
+          <span
+            class="rombo"
+            aria-hidden="true"
+            [style.background]="'var(--vidrio-' + grupo.categoria + '-1)'"
+          ></span>
+          <h2 [id]="'cat-' + grupo.categoria">{{ grupo.nombre }}</h2>
+          <span class="cuenta">{{ grupo.objetivos.length }} de {{ maximo }}</span>
+        </header>
+        @if (grupo.objetivos.length > 0) {
+          <ul>
+            @for (objetivo of grupo.objetivos; track objetivo.id) {
+              <li>
+                <a class="fila" [routerLink]="['/objetivos', objetivo.id, 'editar']">
+                  <span class="textos">
+                    <span class="titulo">{{ objetivo.titulo }}</span>
+                    <span class="ayuda">{{ meta(objetivo) }} · {{ plazo(objetivo, hoy) }}</span>
+                  </span>
+                  <span class="editar">Editar</span>
+                </a>
+              </li>
+            }
+          </ul>
+        }
+        @if (grupo.objetivos.length < maximo) {
+          <a
+            appBoton
+            variante="texto"
+            routerLink="/objetivos/nuevo"
+            [queryParams]="{ anio: elegido(), categoria: grupo.categoria }"
+            [attr.aria-label]="'Agregar objetivo en ' + grupo.nombre"
+            >Agregar</a
+          >
+        } @else {
+          <p class="ayuda">Llegaste al máximo de esta categoría.</p>
+        }
+      </section>
+    }
+  </div>
+  @if (!todoLleno()) {
+    <div class="principal">
+      <a appBoton routerLink="/objetivos/nuevo" [queryParams]="{ anio: elegido() }">
+        Nuevo objetivo
+      </a>
+    </div>
+  }
+}

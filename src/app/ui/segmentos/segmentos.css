@@ -1,0 +1,37 @@
+.riel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--e-minimo);
+  padding: var(--e-minimo);
+  border-radius: var(--radio-boton);
+  background: var(--superficie);
+}
+
+label {
+  position: relative;
+}
+
+span {
+  display: grid;
+  place-items: center;
+  min-height: var(--tacto-min);
+  border-radius: var(--radio-interior);
+  font-size: var(--t-ayuda);
+  font-weight: var(--peso-fuerte);
+  text-align: center;
+  cursor: pointer;
+}
+
+input:checked + span {
+  background: var(--fondo);
+}
+
+input:focus-visible + span {
+  outline: var(--foco) solid var(--acento);
+}
+
+fieldset:disabled span {
+  color: var(--tinta-suave);
+  cursor: default;
+}

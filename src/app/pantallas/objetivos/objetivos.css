@@ -1,0 +1,109 @@
+:host {
+  position: relative;
+  display: block;
+}
+
+.anios {
+  display: block;
+  max-width: var(--ancho-formulario);
+  margin-top: var(--e-grupo);
+}
+
+.estado {
+  display: grid;
+  gap: var(--e-grupo);
+  max-width: var(--ancho-formulario);
+  margin-top: var(--e-seccion);
+}
+
+.categorias {
+  display: grid;
+  gap: var(--e-seccion);
+  margin-top: var(--e-seccion);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: var(--e-relacionado);
+}
+
+.cuenta {
+  margin-left: auto;
+  color: var(--tinta-suave);
+  font-size: var(--t-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+ul {
+  margin: var(--e-relacionado) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  border-bottom: var(--borde) solid var(--linea);
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: var(--e-grupo);
+  min-height: var(--tacto-min);
+  padding-block: var(--e-relacionado);
+  color: inherit;
+  text-decoration: none;
+}
+
+.textos {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.titulo {
+  overflow-wrap: anywhere;
+  font-weight: var(--peso-fuerte);
+}
+
+.editar {
+  color: var(--acento);
+  font-size: var(--t-ayuda);
+  font-weight: var(--peso-fuerte);
+}
+
+section > p {
+  margin-top: var(--e-relacionado);
+}
+
+/* En el celular queda al alcance del pulgar, justo arriba de la barra. */
+.principal {
+  position: sticky;
+  bottom: calc(var(--alto-barra) + env(safe-area-inset-bottom));
+  margin-top: var(--e-grupo);
+  padding-block: var(--e-relacionado);
+  background: var(--fondo);
+}
+
+@media (hover: hover) {
+  .fila:hover .titulo,
+  .fila:hover .editar {
+    text-decoration: underline;
+  }
+}
+
+@media (min-width: 1024px) {
+  .categorias {
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--e-seccion) * 1.5) calc(var(--e-seccion) * 2);
+  }
+
+  .principal {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: auto;
+    margin: 0;
+    padding: 0;
+  }
+}

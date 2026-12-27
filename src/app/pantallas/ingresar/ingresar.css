@@ -10,30 +10,6 @@ form {
   margin-top: var(--e-seccion);
 }
 
-.campo {
-  display: grid;
-  gap: var(--e-relacionado);
-}
-
-label {
-  font-size: var(--t-ayuda);
-  font-weight: var(--peso-fuerte);
-}
-
-input {
-  width: 100%;
-  min-width: 0;
-  height: var(--alto-boton);
-  padding: 0 var(--e-grupo);
-  border: var(--borde) solid var(--borde-campo);
-  border-radius: var(--radio-boton);
-  background: var(--fondo);
-}
-
-input[aria-invalid='true'] {
-  border-color: var(--peligro);
-}
-
 .clave {
   position: relative;
 }
@@ -46,11 +22,6 @@ input[aria-invalid='true'] {
 .clave button {
   position: absolute;
   inset: var(--e-minimo) var(--e-grupo) var(--e-minimo) auto;
-}
-
-.error {
-  color: var(--peligro);
-  font-size: var(--t-ayuda);
 }
 
 @media (min-width: 1024px) {
