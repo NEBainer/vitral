@@ -43,8 +43,8 @@ Mail y contraseña, no link mágico: en iPhone el link abre el navegador y la se
 **Hasta acá, la primera versión.** Si no llega para el 1 de enero, no se pierde nada: los objetivos se pueden cargar después con sus fechas y anotar avances anteriores.
 
 ## 6. Detalle
-- [ ] Panel de vidrios, ritmo esperado e historial con notas. Editar y borrar avances.
-- [ ] Hasta la mitad se muestra lo hecho; pasada la mitad, lo que falta.
+- [x] Panel de vidrios, ritmo esperado e historial con notas. Editar y borrar avances.
+- [x] Hasta la mitad se muestra lo hecho; pasada la mitad, lo que falta.
 
 ## 7. Cierre y años
 - [ ] Recorrido de cierre que se puede retomar.

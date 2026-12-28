@@ -97,12 +97,15 @@ export class DatosObjetivos {
    * repetirlo no duplica nada.
    */
   async guardarAvance(antes: Objetivo, despues: Objetivo): Promise<string | null> {
-    const nuevos = despues.avances.filter((a) => !antes.avances.some((x) => x.id === a.id));
+    const cambiados = despues.avances.filter((a) => {
+      const previo = antes.avances.find((x) => x.id === a.id);
+      return a.fecha !== previo?.fecha || a.valor !== previo.valor || a.nota !== previo.nota;
+    });
     const quitados = antes.avances.filter((a) => !despues.avances.some((x) => x.id === a.id));
     const objetivo_id = despues.id;
     const consultas = [];
-    if (nuevos.length > 0) {
-      const filas = nuevos.map(({ id, fecha, valor, nota }) => ({
+    if (cambiados.length > 0) {
+      const filas = cambiados.map(({ id, fecha, valor, nota }) => ({
         id,
         objetivo_id,
         fecha,

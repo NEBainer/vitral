@@ -273,7 +273,7 @@ export class FormularioObjetivo {
 
   protected volver(): void {
     if (this.pasoActual() === 2) this.ubicacion.back();
-    else this.irALista();
+    else this.salir();
   }
 
   protected async seguir(evento: Event): Promise<void> {
@@ -302,7 +302,7 @@ export class FormularioObjetivo {
       return;
     }
     this.avisos.mostrar(editando ? 'Cambios guardados' : 'Objetivo creado');
-    this.irALista();
+    this.salir();
   }
 
   protected confirmarBorrado(): void {
@@ -322,6 +322,13 @@ export class FormularioObjetivo {
     }
     this.avisos.mostrar('Objetivo eliminado');
     this.irALista();
+  }
+
+  /** Al editar se vuelve al objetivo; al crear, a la lista. */
+  private salir(): void {
+    const id = this.editado()?.id;
+    if (id) this.router.navigate(['/objetivos', id], { replaceUrl: true });
+    else this.irALista();
   }
 
   /** Reemplaza la entrada del historial: "atrás" no vuelve a un formulario ya guardado. */

@@ -50,8 +50,8 @@
                   class="fila"
                   type="button"
                   [attr.aria-label]="fila.descripcion"
-                  [disabled]="!fila.activa || deshaciendo()"
-                  (click)="hoja()?.abrir(fila.categoria)"
+                  [disabled]="!fila.activa || registro()?.deshaciendo()"
+                  (click)="registro()?.anotar(fila.categoria)"
                 >
                   <span
                     class="rombo"
@@ -75,7 +75,12 @@
         </ul>
         @if (activos()) {
           <div class="principal">
-            <button appBoton type="button" [disabled]="deshaciendo()" (click)="hoja()?.abrir()">
+            <button
+              appBoton
+              type="button"
+              [disabled]="registro()?.deshaciendo()"
+              (click)="registro()?.anotar()"
+            >
               Anotar avance
             </button>
           </div>
@@ -85,6 +90,5 @@
       </div>
     }
   </div>
-  <app-anotar-avance [objetivos]="objetivos()" (guardado)="alGuardar($event)" />
-  <app-celebracion (cerrada)="alCerrarCelebracion()" />
+  <app-registro-avances [objetivos]="objetivos()" (cambiado)="reemplazar($event)" />
 }

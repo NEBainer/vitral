@@ -3,7 +3,9 @@
     <button
       class="volver"
       type="button"
-      [attr.aria-label]="pasoActual() === 2 ? 'Volver al paso 1' : 'Volver a objetivos'"
+      [attr.aria-label]="
+        pasoActual() === 2 ? 'Volver al paso 1' : id() ? 'Volver al objetivo' : 'Volver a objetivos'
+      "
       (click)="volver()"
     >
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" /></svg>

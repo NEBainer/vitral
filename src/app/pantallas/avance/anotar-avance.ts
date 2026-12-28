@@ -21,6 +21,7 @@ import {
   progresoDe,
   resumenAvance,
 } from '../../dominio/anotar';
+import { anotacionDe, quitar } from '../../dominio/detalle';
 import { hoyLocal } from '../../dominio/fechas';
 import { leerNumero } from '../../dominio/numeros';
 import { describirPlazo, NOMBRE_CATEGORIA, Objetivo } from '../../dominio/objetivo';
@@ -33,6 +34,7 @@ import { Sonidos } from '../../ui/sonido/sonido';
 export interface AvanceGuardado {
   antes: Objetivo;
   despues: Objetivo;
+  tipo: 'nuevo' | 'editado' | 'eliminado';
 }
 
 @Component({
@@ -61,6 +63,10 @@ export class AnotarAvance {
   protected readonly objetivo = signal<Objetivo | null>(null);
   protected readonly anotacion = signal<Anotacion | null>(null);
   protected readonly guardando = signal(false);
+  protected readonly eliminando = signal(false);
+  /** `false` cuando el objetivo ya viene elegido: no hay nada que elegir. */
+  protected readonly eligiendo = signal(true);
+  protected readonly editando = signal(false);
   protected readonly error = signal<string | null>(null);
   private readonly mostrarErrores = signal(false);
 
@@ -74,8 +80,13 @@ export class AnotarAvance {
   );
   protected readonly errores = computed<ErroresAnotacion>(() => {
     const [o, a] = [this.objetivo(), this.anotacion()];
-    return o && a && this.mostrarErrores() ? erroresAnotacion(o, a, this.hoy()) : {};
+    return o && a && this.mostrarErrores()
+      ? erroresAnotacion(o, a, this.hoy(), this.editando())
+      : {};
   });
+  protected readonly pasoEditado = computed(
+    () => this.objetivo()?.pasos.find((p) => p.id === this.anotacion()?.id)?.titulo,
+  );
   protected readonly puedeRestar = computed(
     () => (leerNumero(this.anotacion()?.valor ?? '') ?? 0) > 1,
   );
@@ -86,11 +97,36 @@ export class AnotarAvance {
     const activos = this.objetivos().filter((o) => pideAvances(o, this.hoy()));
     const primero = activos.find((o) => progresoDe(o) < 1) ?? activos[0];
     if (!primero) return;
-    this.anotacion.set(null);
-    this.guardando.set(false);
-    this.error.set(null);
+    this.limpiar(true, false);
     this.elegirCategoria(categoria ?? primero.categoria);
     this.hoja().abrir();
+  }
+
+  abrirEn(objetivo: Objetivo): void {
+    this.limpiar(false, false);
+    this.elegirObjetivo(objetivo);
+    this.hoja().abrir();
+  }
+
+  /** `id` es el del avance, o el del paso en un objetivo de pasos. */
+  editar(objetivo: Objetivo, id: string): void {
+    const anotacion = anotacionDe(objetivo, id);
+    if (!anotacion) return;
+    this.limpiar(false, true);
+    this.objetivo.set(objetivo);
+    this.anotacion.set(anotacion);
+    this.mostrarErrores.set(false);
+    this.hoja().abrir();
+  }
+
+  private limpiar(eligiendo: boolean, editando: boolean): void {
+    this.hoy.set(hoyLocal());
+    this.eligiendo.set(eligiendo);
+    this.editando.set(editando);
+    this.anotacion.set(null);
+    this.guardando.set(false);
+    this.eliminando.set(false);
+    this.error.set(null);
   }
 
   protected elegirCategoria(categoria: Categoria): void {
@@ -145,16 +181,35 @@ export class AnotarAvance {
     // Antes de esperar a la base: el audio solo se habilita dentro del toque.
     this.sonidos.preparar('avance', `vidrio-${antes.categoria}`, 'objetivo-cumplido');
     this.error.set(null);
-    const despues = aplicar(antes, anotacion);
+    await this.enviar(antes, aplicar(antes, anotacion), this.editando() ? 'editado' : 'nuevo');
+  }
+
+  /** No pide confirmación: después se ofrece "Deshacer". */
+  protected async eliminar(): Promise<void> {
+    const [antes, anotacion] = [this.objetivo(), this.anotacion()];
+    if (this.guardando() || !antes || !anotacion) return;
+    this.guardando.set(true);
+    this.eliminando.set(true);
+    this.sonidos.preparar('deshacer');
+    this.error.set(null);
+    await this.enviar(antes, quitar(antes, anotacion.id), 'eliminado');
+  }
+
+  private async enviar(
+    antes: Objetivo,
+    despues: Objetivo,
+    tipo: AvanceGuardado['tipo'],
+  ): Promise<void> {
     const error = await this.datos.guardarAvance(antes, despues);
     if (error) {
       this.error.set(error);
       this.guardando.set(false);
+      this.eliminando.set(false);
       return;
     }
     // Sigue en "guardando" hasta la próxima vez que se abra: la hoja tarda un poco en bajar.
     this.hoja().cerrar();
-    this.guardado.emit({ antes, despues });
+    this.guardado.emit({ antes, despues, tipo });
   }
 
   private enfocar(selector: string): void {

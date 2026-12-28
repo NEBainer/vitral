@@ -187,4 +187,17 @@ describe('datos de objetivos', () => {
       },
     ]);
   });
+
+  it('al corregir un avance manda solo ese', async () => {
+    const { datos, pedidos } = preparar(() => ({ status: 201 }));
+    const avance = (id: string, valor: number) => ({ id, fecha: '2027-03-10', valor, nota: null });
+    const antes = {
+      id: 'o1',
+      avances: [avance('a1', 1), avance('a2', 1)],
+      pasos: [],
+    } as unknown as Objetivo;
+    await datos.guardarAvance(antes, { ...antes, avances: [avance('a1', 3), antes.avances[1]] });
+    expect(pedidos).toHaveLength(1);
+    expect(pedidos[0].cuerpo).toEqual([{ ...avance('a1', 3), objetivo_id: 'o1' }]);
+  });
 });

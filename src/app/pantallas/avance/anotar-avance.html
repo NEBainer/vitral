@@ -1,65 +1,76 @@
-<app-hoja titulo="¿En qué avanzaste?" [ocupada]="guardando()">
+<app-hoja
+  [titulo]="editando() ? 'Editar avance' : eligiendo() ? '¿En qué avanzaste?' : 'Anotar avance'"
+  [ocupada]="guardando()"
+>
   @if (anotacion(); as a) {
     <form novalidate (submit)="guardar($event)">
-      <fieldset>
-        <legend class="solo-lector">Categoría</legend>
-        <div class="chips">
-          @for (c of categorias(); track c.valor) {
-            <label class="chip">
+      @if (eligiendo()) {
+        <fieldset>
+          <legend class="solo-lector">Categoría</legend>
+          <div class="chips">
+            @for (c of categorias(); track c.valor) {
+              <label class="chip">
+                <input
+                  type="radio"
+                  name="anotar-categoria"
+                  class="solo-lector"
+                  [checked]="categoria() === c.valor"
+                  (change)="elegirCategoria(c.valor)"
+                />
+                <span>
+                  <span
+                    class="rombo"
+                    aria-hidden="true"
+                    [style.background]="'var(--vidrio-' + c.valor + '-1)'"
+                  ></span>
+                  {{ c.nombre }}
+                </span>
+              </label>
+            }
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="solo-lector">Objetivo</legend>
+          @for (o of opciones(); track o.id) {
+            <label class="opcion">
               <input
                 type="radio"
-                name="anotar-categoria"
-                class="solo-lector"
-                [checked]="categoria() === c.valor"
-                (change)="elegirCategoria(c.valor)"
+                name="anotar-objetivo"
+                [checked]="objetivo()?.id === o.id"
+                [disabled]="!pide(o, hoy())"
+                (change)="elegirObjetivo(o)"
               />
-              <span>
-                <span
-                  class="rombo"
-                  aria-hidden="true"
-                  [style.background]="'var(--vidrio-' + c.valor + '-1)'"
-                ></span>
-                {{ c.nombre }}
-              </span>
+              <span class="titulo">{{ o.titulo }}</span>
+              <span class="resumen">{{ pide(o, hoy()) ? resumen(o) : plazo(o, hoy()) }}</span>
             </label>
           }
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend class="solo-lector">Objetivo</legend>
-        @for (o of opciones(); track o.id) {
-          <label class="opcion">
-            <input
-              type="radio"
-              name="anotar-objetivo"
-              [checked]="objetivo()?.id === o.id"
-              [disabled]="!pide(o, hoy())"
-              (change)="elegirObjetivo(o)"
-            />
-            <span class="titulo">{{ o.titulo }}</span>
-            <span class="resumen">{{ pide(o, hoy()) ? resumen(o) : plazo(o, hoy()) }}</span>
-          </label>
-        }
-      </fieldset>
+        </fieldset>
+      } @else {
+        <p class="ayuda">{{ objetivo()?.titulo }}</p>
+      }
 
       @if (objetivo(); as o) {
         @switch (o.medicion.tipo) {
           @case ('pasos') {
-            <fieldset [attr.data-falla]="errores().hechos ? '' : null">
-              <legend>¿Qué pasos hiciste?</legend>
-              @for (p of o.pasos; track p.id) {
-                <label class="opcion">
-                  <input
-                    type="checkbox"
-                    [checked]="a.hechos.includes(p.id)"
-                    (change)="tildar(p.id)"
-                  />
-                  <span class="titulo">{{ p.titulo }}</span>
-                </label>
-              }
-              <p class="error" role="alert">{{ errores().hechos }}</p>
-            </fieldset>
+            @if (editando()) {
+              <p class="titulo">{{ pasoEditado() }}</p>
+            } @else {
+              <fieldset [attr.data-falla]="errores().hechos ? '' : null">
+                <legend>¿Qué pasos hiciste?</legend>
+                @for (p of o.pasos; track p.id) {
+                  <label class="opcion">
+                    <input
+                      type="checkbox"
+                      [checked]="a.hechos.includes(p.id)"
+                      (change)="tildar(p.id)"
+                    />
+                    <span class="titulo">{{ p.titulo }}</span>
+                  </label>
+                }
+                <p class="error" role="alert">{{ errores().hechos }}</p>
+              </fieldset>
+            }
           }
           @case ('cambio') {
             <div class="campo">
@@ -151,8 +162,23 @@
         <p class="error" role="alert">{{ mensaje }}</p>
       }
       <button appBoton type="submit" [disabled]="guardando()">
-        {{ guardando() ? 'Guardando…' : 'Guardar avance' }}
+        @if (guardando() && !eliminando()) {
+          Guardando…
+        } @else {
+          {{ editando() ? 'Guardar cambios' : 'Guardar avance' }}
+        }
       </button>
+      @if (editando()) {
+        <button
+          appBoton
+          variante="texto-peligro"
+          type="button"
+          [disabled]="guardando()"
+          (click)="eliminar()"
+        >
+          {{ eliminando() ? 'Eliminando…' : 'Eliminar avance' }}
+        </button>
+      }
     </form>
   }
 </app-hoja>

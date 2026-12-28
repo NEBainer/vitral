@@ -63,7 +63,12 @@ export function resumenAvance(o: Objetivo): string {
   }
 }
 
-export function erroresAnotacion(o: Objetivo, a: Anotacion, hoy: string): ErroresAnotacion {
+export function erroresAnotacion(
+  o: Objetivo,
+  a: Anotacion,
+  hoy: string,
+  editando = false,
+): ErroresAnotacion {
   const e: ErroresAnotacion = {};
   const valor = leerNumero(a.valor);
   switch (o.medicion.tipo) {
@@ -79,7 +84,8 @@ export function erroresAnotacion(o: Objetivo, a: Anotacion, hoy: string): Errore
       if (valor === null) e.valor = 'Escribí el número de hoy.';
       break;
     case 'pasos':
-      if (o.pasos.every((p) => a.hechos.includes(p.id) === (p.hechoEn !== null))) {
+      // Al corregir un paso ya hecho puede cambiar solo la fecha o la nota.
+      if (!editando && o.pasos.every((p) => a.hechos.includes(p.id) === (p.hechoEn !== null))) {
         e.hechos = 'Tildá el paso que hiciste.';
       }
   }
@@ -96,13 +102,18 @@ export function aplicar(o: Objetivo, a: Anotacion): Objetivo {
       ...o,
       pasos: o.pasos.map((p) => {
         const hecho = a.hechos.includes(p.id);
-        if (hecho === (p.hechoEn !== null)) return p;
+        // Si la anotación lleva el id del paso, se está corrigiendo ese.
+        if (hecho === (p.hechoEn !== null) && p.id !== a.id) return p;
         return { ...p, hechoEn: hecho ? a.fecha : null, nota: hecho ? nota : null };
       }),
     };
   }
   const avance = { id: a.id, fecha: a.fecha, valor: leerNumero(a.valor) ?? 0, nota };
-  return { ...o, avances: [...o.avances.filter((x) => x.id !== a.id), avance] };
+  const existe = o.avances.some((x) => x.id === a.id);
+  return {
+    ...o,
+    avances: existe ? o.avances.map((x) => (x.id === a.id ? avance : x)) : [...o.avances, avance],
+  };
 }
 
 export interface Cambio {

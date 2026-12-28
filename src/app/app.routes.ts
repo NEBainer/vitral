@@ -19,6 +19,12 @@ export const routes: Routes = [
     loadComponent: formularioObjetivo,
   },
   {
+    path: 'objetivos/:id',
+    title: 'Objetivo | Vitral',
+    canActivate: [conSesion],
+    loadComponent: () => import('./pantallas/detalle/detalle').then((m) => m.Detalle),
+  },
+  {
     path: 'objetivos/:id/editar',
     title: 'Editar objetivo | Vitral',
     canActivate: [conSesion],

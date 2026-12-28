@@ -83,6 +83,9 @@
   --ancho-barras: 168px; /* las reparten los objetivos de una categoría */
   --alto-avance: 12px;
   --boton-sumar: 56px;
+  --alto-vidrio: 52px; /* panel del detalle */
+  --plomo-panel: 5px;
+  --ancho-dia: 60px; /* fecha en el historial */
   --alto-letra: 36px; /* cuadros SMART */
   --plomo-letra: 2.5px;
   --velo: rgb(23 24 28 / 50%); /* detrás de hojas y diálogos */

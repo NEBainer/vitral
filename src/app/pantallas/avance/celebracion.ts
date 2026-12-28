@@ -5,6 +5,7 @@ import {
   ElementRef,
   inject,
   Injector,
+  input,
   output,
   signal,
   viewChild,
@@ -39,7 +40,7 @@ import { Vitral } from '../../ui/vitral/vitral';
             </div>
           }
           <button appBoton variante="claro" type="button" (click)="dialogo.close()">
-            Ver mi año
+            {{ salida() }}
           </button>
         </div>
       }
@@ -48,6 +49,8 @@ import { Vitral } from '../../ui/vitral/vitral';
   styleUrl: './celebracion.css',
 })
 export class Celebracion {
+  /** Texto del botón: dice adónde se vuelve. */
+  readonly salida = input.required<string>();
   readonly cerrada = output<void>();
 
   private readonly inyector = inject(Injector);

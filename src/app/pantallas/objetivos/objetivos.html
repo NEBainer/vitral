@@ -48,12 +48,12 @@
           <ul>
             @for (objetivo of grupo.objetivos; track objetivo.id) {
               <li>
-                <a class="fila" [routerLink]="['/objetivos', objetivo.id, 'editar']">
+                <a class="fila" [routerLink]="['/objetivos', objetivo.id]">
                   <span class="textos">
                     <span class="titulo">{{ objetivo.titulo }}</span>
                     <span class="ayuda">{{ meta(objetivo) }} · {{ plazo(objetivo, hoy) }}</span>
                   </span>
-                  <span class="editar">Editar</span>
+                  <span class="ver">Ver</span>
                 </a>
               </li>
             }

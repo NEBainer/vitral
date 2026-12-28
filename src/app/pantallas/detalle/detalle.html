@@ -1,0 +1,111 @@
+<main>
+  <header>
+    <a
+      class="volver"
+      aria-label="Volver a objetivos"
+      routerLink="/objetivos"
+      [queryParams]="{ anio: datosVista()?.objetivo?.anio }"
+    >
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" /></svg>
+    </a>
+    @if (datosVista(); as v) {
+      <a class="editar" [routerLink]="['/objetivos', v.objetivo.id, 'editar']">Editar objetivo</a>
+    }
+  </header>
+
+  @if (vista.isLoading()) {
+    <p class="estado" role="status">Cargando objetivo…</p>
+  } @else if (vista.error(); as falla) {
+    <div class="estado">
+      <p role="alert">{{ falla.message }}</p>
+      <button appBoton variante="neutro" type="button" (click)="vista.reload()">
+        Probar de nuevo
+      </button>
+    </div>
+  } @else if (datosVista(); as v) {
+    <div class="contenido">
+      <div class="resumen">
+        <p class="contexto">
+          <span
+            class="rombo"
+            aria-hidden="true"
+            [style.background]="'var(--vidrio-' + v.objetivo.categoria + '-1)'"
+          ></span>
+          {{ v.contexto }}
+        </p>
+        <h1>{{ v.objetivo.titulo }}</h1>
+        @if (v.objetivo.porQue) {
+          <p class="por-que">{{ v.objetivo.porQue }}</p>
+        }
+        <div
+          class="panel"
+          role="img"
+          [attr.aria-label]="v.descripcion"
+          [style.grid-template-columns]="'repeat(' + v.columnas + ', minmax(0, 1fr))'"
+        >
+          @for (vidrio of v.panel; track vidrio.clave) {
+            <span [style.background]="vidrio.relleno"></span>
+          }
+        </div>
+        <div class="cuenta">
+          <h2>{{ v.titular }}</h2>
+          <span>{{ v.resumen }}</span>
+        </div>
+        @if (v.ritmo) {
+          <p class="ayuda">{{ v.ritmo }}</p>
+        }
+      </div>
+
+      <section aria-labelledby="historial">
+        <h2 id="historial">Tus avances</h2>
+        @if (v.historial.length === 0) {
+          <p class="ayuda vacio">Acá va a quedar cada avance que anotes, con su nota.</p>
+        } @else {
+          <ul>
+            @for (r of v.historial; track r.id) {
+              <li>
+                <button
+                  type="button"
+                  [disabled]="registro()?.deshaciendo()"
+                  (click)="registro()?.editar(v.objetivo, r.id)"
+                >
+                  <span class="dia">{{ r.dia }}</span>
+                  <span class="textos">
+                    <span class="titulo">{{ r.titulo }}</span>
+                    @if (r.nota) {
+                      <span class="ayuda">{{ r.nota }}</span>
+                    }
+                  </span>
+                  <span class="corregir">Editar</span>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+
+      @if (v.activo) {
+        <div class="principal">
+          <button
+            appBoton
+            type="button"
+            [disabled]="registro()?.deshaciendo()"
+            (click)="registro()?.anotarEn(v.objetivo)"
+          >
+            Anotar avance
+          </button>
+        </div>
+      }
+    </div>
+    <app-registro-avances
+      [objetivos]="delAnio()"
+      salida="Volver al objetivo"
+      (cambiado)="reemplazar($event)"
+    />
+  } @else {
+    <div class="estado">
+      <p>Este objetivo no existe o ya lo borraste.</p>
+      <a appBoton routerLink="/objetivos">Ver objetivos</a>
+    </div>
+  }
+</main>

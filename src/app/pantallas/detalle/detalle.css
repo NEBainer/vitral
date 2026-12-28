@@ -1,0 +1,217 @@
+main {
+  display: flex;
+  flex-direction: column;
+  max-width: calc(var(--ancho-lectura) + var(--margen) * 2);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(var(--e-grupo) + env(safe-area-inset-top)) var(--margen) 0;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.volver,
+.editar {
+  display: grid;
+  place-items: center;
+  min-width: var(--tacto-min);
+  height: var(--tacto-min);
+  border-radius: var(--radio-chip);
+}
+
+.volver {
+  /* La flecha se alinea con el texto; el área tocable sobresale. */
+  margin-left: calc(var(--e-relacionado) * -1.5);
+  color: inherit;
+}
+
+.volver svg {
+  width: var(--icono);
+  height: var(--icono);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.editar {
+  margin-right: calc(var(--e-relacionado) * -1);
+  padding: 0 var(--e-relacionado);
+  color: var(--tinta);
+  font-size: var(--t-ayuda);
+  font-weight: var(--peso-fuerte);
+  text-decoration: none;
+}
+
+.estado {
+  display: grid;
+  gap: var(--e-grupo);
+  margin-top: var(--e-seccion);
+}
+
+.contenido {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--e-seccion);
+}
+
+.contexto {
+  display: flex;
+  align-items: center;
+  gap: var(--e-relacionado);
+  color: var(--tinta-suave);
+  font-size: var(--t-meta);
+}
+
+h1 {
+  margin-top: var(--e-relacionado);
+  overflow-wrap: anywhere;
+  line-height: 1.1;
+}
+
+.por-que {
+  margin-top: var(--e-relacionado);
+  overflow-wrap: anywhere;
+  color: var(--tinta-suave);
+}
+
+.panel {
+  display: grid;
+  gap: var(--plomo-panel);
+  margin-top: var(--e-seccion);
+  padding: var(--plomo-panel);
+  overflow: hidden;
+  border-radius: var(--e-grupo);
+  background: var(--plomo);
+}
+
+.panel span {
+  height: var(--alto-vidrio);
+  border-radius: 2px;
+  transition: background var(--dur-vidrio) var(--entra);
+}
+
+.cuenta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-grupo);
+  margin-top: var(--e-grupo);
+}
+
+.cuenta span {
+  color: var(--tinta-suave);
+  font-size: var(--t-meta);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.cuenta + .ayuda {
+  margin-top: var(--e-minimo);
+}
+
+.vacio {
+  margin-top: var(--e-relacionado);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  border-bottom: var(--borde) solid var(--linea);
+}
+
+li button {
+  display: flex;
+  gap: var(--e-grupo);
+  align-items: baseline;
+  width: 100%;
+  min-height: var(--tacto-min);
+  padding: calc(var(--e-relacionado) * 1.5) 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+li button:disabled {
+  color: inherit;
+  cursor: default;
+}
+
+.dia {
+  flex: none;
+  width: var(--ancho-dia);
+  color: var(--tinta-suave);
+  font-size: var(--t-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.textos {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.titulo {
+  font-weight: var(--peso-fuerte);
+}
+
+.corregir {
+  color: var(--acento);
+  font-size: var(--t-ayuda);
+  font-weight: var(--peso-fuerte);
+}
+
+/* Esta pantalla no tiene barra: el botón va contra el borde. */
+.principal {
+  bottom: 0;
+  margin-top: auto;
+  padding-bottom: calc(var(--e-seccion) + env(safe-area-inset-bottom));
+}
+
+@media (hover: hover) {
+  .volver:hover,
+  .editar:hover {
+    background: var(--superficie);
+  }
+
+  li button:hover:not(:disabled) .corregir {
+    text-decoration: underline;
+  }
+}
+
+@media (min-width: 1024px) {
+  main {
+    max-width: var(--ancho-contenido);
+    min-height: 0;
+    padding-top: calc(var(--e-seccion) * 2);
+  }
+
+  .contenido {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 0 calc(var(--e-seccion) * 2);
+    padding-bottom: calc(var(--e-seccion) * 2);
+  }
+
+  section {
+    grid-row: 1 / 3;
+    grid-column: 2;
+  }
+
+  .principal {
+    position: static;
+    margin-top: var(--e-grupo);
+  }
+}
