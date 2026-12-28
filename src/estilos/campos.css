@@ -72,3 +72,43 @@ fieldset > legend {
   border-radius: 2px;
   transform: rotate(45deg);
 }
+
+/* Elegir categoría: chips con su rombo. Una llena se ve tachada. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-relacionado);
+}
+
+.chip {
+  position: relative;
+}
+
+.chip > span {
+  display: flex;
+  align-items: center;
+  gap: var(--e-relacionado);
+  min-height: var(--tacto-min);
+  padding: 0 var(--e-grupo);
+  border-radius: var(--radio-chip);
+  background: var(--superficie);
+  font-size: var(--t-ayuda);
+  cursor: pointer;
+}
+
+.chip input:checked + span {
+  background: var(--tinta);
+  color: var(--fondo);
+}
+
+.chip input:focus-visible + span {
+  outline: var(--foco) solid var(--acento);
+  outline-offset: var(--foco);
+}
+
+.chip input:disabled + span {
+  background: none;
+  color: var(--tinta-suave);
+  text-decoration: line-through;
+  cursor: default;
+}

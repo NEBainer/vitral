@@ -1,9 +1,10 @@
 /* Por encima de la barra y del botón principal, sin taparlos. */
-div {
+.region {
   position: fixed;
   right: var(--margen);
   bottom: calc(
-    var(--alto-barra) + var(--alto-boton) + var(--e-seccion) * 2 + env(safe-area-inset-bottom)
+    var(--alto-barra) + var(--alto-boton) + var(--e-seccion) + var(--e-grupo) +
+      env(safe-area-inset-bottom)
   );
   left: var(--margen);
   z-index: 2;
@@ -12,15 +13,42 @@ div {
   pointer-events: none;
 }
 
-p {
-  padding: var(--e-grupo);
+.aviso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-grupo);
+  min-height: var(--alto-boton);
+  padding: var(--e-minimo) var(--e-grupo);
   border-radius: var(--radio-boton);
   background: var(--tinta);
   color: var(--fondo);
+  pointer-events: auto;
+}
+
+/* Con acción ocupa todo el ancho: el botón queda bajo el pulgar. */
+.aviso:has(button) {
+  width: 100%;
+  max-width: var(--ancho-formulario);
+}
+
+button {
+  min-height: var(--tacto-min);
+  padding: 0 var(--e-relacionado);
+  border: 0;
+  background: none;
+  font-weight: var(--peso-fuerte);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline-color: var(--fondo);
 }
 
 @media (min-width: 1024px) {
-  div {
+  .region {
     bottom: var(--e-seccion);
   }
 }

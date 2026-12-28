@@ -17,7 +17,7 @@ export interface Objetivo {
   dificultad: Dificultad | null;
   cierre: Cierre | null;
   avances: (Avance & { id: string; nota: string | null })[];
-  pasos: (Paso & { id: string; titulo: string })[];
+  pasos: (Paso & { id: string; titulo: string; nota: string | null })[];
 }
 
 export const NOMBRE_CATEGORIA: Record<Categoria, string> = {

@@ -1,0 +1,81 @@
+dialog {
+  width: 100%;
+  max-width: 100%;
+  max-height: 92dvh;
+  margin: auto 0 0;
+  padding: var(--e-grupo) var(--margen) calc(var(--e-seccion) + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: var(--radio-hoja) var(--radio-hoja) 0 0;
+  color: var(--tinta);
+  /* Al salir, `allow-discrete` la mantiene visible hasta que termina de bajar. */
+  transform: translateY(100%);
+  transition:
+    transform var(--dur-hoja) var(--sale),
+    display var(--dur-hoja) allow-discrete,
+    overlay var(--dur-hoja) allow-discrete;
+}
+
+dialog[open] {
+  transform: none;
+  transition-timing-function: var(--entra);
+}
+
+@starting-style {
+  dialog[open] {
+    transform: translateY(100%);
+  }
+}
+
+/* Mientras baja ya está cerrada: un segundo toque no debe hacer nada. */
+dialog:not([open]) {
+  pointer-events: none;
+}
+
+dialog::backdrop {
+  background: var(--velo);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+button {
+  display: grid;
+  place-items: center;
+  width: var(--tacto-min);
+  height: var(--tacto-min);
+  margin-right: calc(var(--e-relacionado) * -1.5);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-chip);
+  background: none;
+  cursor: pointer;
+}
+
+svg {
+  width: var(--icono);
+  height: var(--icono);
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+@media (hover: hover) {
+  button:hover {
+    background: var(--superficie);
+  }
+}
+
+@media (min-width: 1024px) {
+  dialog,
+  dialog[open] {
+    max-width: var(--ancho-hoja);
+    margin: auto;
+    padding: var(--e-grupo) var(--e-seccion) var(--e-seccion);
+    border-radius: var(--radio-hoja);
+    transform: none;
+    transition: none;
+  }
+}

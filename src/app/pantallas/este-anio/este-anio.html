@@ -1,0 +1,88 @@
+<header>
+  <h1>{{ anio() }}</h1>
+  @if (objetivos().length > 0) {
+    <span class="cuenta">{{ cuenta() }}</span>
+  }
+</header>
+
+@if (vista.isLoading()) {
+  <p class="estado" role="status">Cargando tu año…</p>
+} @else if (vista.error(); as error) {
+  <div class="estado">
+    <p role="alert">{{ error.message }}</p>
+    <button appBoton variante="neutro" type="button" (click)="vista.reload()">
+      Probar de nuevo
+    </button>
+  </div>
+} @else {
+  <div class="contenido">
+    <app-vitral [objetivos]="enVitral()" />
+    @if (objetivos().length === 0) {
+      <div class="estado">
+        <h2>Tu vitral está en blanco</h2>
+        <p>Cada avance enciende un vidrio. Empezá por escribir un objetivo.</p>
+        <a appBoton routerLink="/objetivos/nuevo" [queryParams]="{ anio: anio() }">
+          Crear el primero
+        </a>
+      </div>
+    } @else {
+      <div class="lado">
+        <ul>
+          @for (fila of filas(); track fila.categoria) {
+            <li>
+              @if (fila.barras.length === 0) {
+                <a
+                  class="fila"
+                  routerLink="/objetivos/nuevo"
+                  [queryParams]="{ anio: anio(), categoria: fila.categoria }"
+                  [attr.aria-label]="'Agregar objetivo en ' + fila.nombre"
+                >
+                  <span
+                    class="rombo"
+                    [style.background]="'var(--vidrio-' + fila.categoria + '-1)'"
+                  ></span>
+                  <span class="nombre">{{ fila.nombre }}</span>
+                  <span class="agregar">Agregar objetivo</span>
+                </a>
+              } @else {
+                <button
+                  class="fila"
+                  type="button"
+                  [attr.aria-label]="fila.descripcion"
+                  [disabled]="!fila.activa || deshaciendo()"
+                  (click)="hoja()?.abrir(fila.categoria)"
+                >
+                  <span
+                    class="rombo"
+                    [style.background]="'var(--vidrio-' + fila.categoria + '-1)'"
+                  ></span>
+                  <span class="nombre">{{ fila.nombre }}</span>
+                  <span class="barras">
+                    @for (barra of fila.barras; track barra.id) {
+                      <span class="barra">
+                        <span
+                          [style.width.%]="barra.porcentaje"
+                          [style.background]="'var(--vidrio-' + fila.categoria + '-1)'"
+                        ></span>
+                      </span>
+                    }
+                  </span>
+                </button>
+              }
+            </li>
+          }
+        </ul>
+        @if (activos()) {
+          <div class="principal">
+            <button appBoton type="button" [disabled]="deshaciendo()" (click)="hoja()?.abrir()">
+              Anotar avance
+            </button>
+          </div>
+        } @else {
+          <p class="ayuda">Tus objetivos empiezan en {{ empiezan() }}. Ahí vas a poder anotar.</p>
+        }
+      </div>
+    }
+  </div>
+  <app-anotar-avance [objetivos]="objetivos()" (guardado)="alGuardar($event)" />
+}

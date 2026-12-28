@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { createClient } from '@supabase/supabase-js';
 import { Borrador, borradorNuevo } from '../dominio/borrador';
+import { Objetivo } from '../dominio/objetivo';
 import { DatosObjetivos } from './objetivos';
 import { SUPABASE } from './supabase';
 
@@ -142,6 +143,48 @@ describe('datos de objetivos', () => {
     expect(o.pasos.map((p) => [p.id, p.hechoEn])).toEqual([
       ['p1', '2027-01-05'],
       ['p2', null],
+    ]);
+  });
+
+  it('guarda un avance con el mismo id si se reintenta, y deshacer lo borra', async () => {
+    const { datos, pedidos } = preparar(() => ({ status: 201 }));
+    const antes = { id: 'o1', avances: [], pasos: [] } as unknown as Objetivo;
+    const avance = { id: 'a1', fecha: '2027-03-10', valor: 1, nota: null };
+    const despues = { ...antes, avances: [avance] };
+    expect(await datos.guardarAvance(antes, despues)).toBeNull();
+    await datos.guardarAvance(antes, despues);
+    expect(pedidos.map((p) => p.cuerpo)).toEqual([
+      [{ ...avance, objetivo_id: 'o1' }],
+      [{ ...avance, objetivo_id: 'o1' }],
+    ]);
+    await datos.guardarAvance(despues, antes);
+    expect(pedidos.at(-1)).toMatchObject({
+      metodo: 'DELETE',
+      tabla: 'avances',
+      consulta: '?id=in.(a1)',
+    });
+  });
+
+  it('al tildar pasos manda solo los que cambiaron', async () => {
+    const { datos, pedidos } = preparar(() => ({ status: 201 }));
+    const paso = (id: string, hechoEn: string | null) => ({ id, titulo: id, hechoEn, nota: null });
+    const antes = {
+      id: 'o1',
+      avances: [],
+      pasos: [paso('p1', '2027-01-01'), paso('p2', null)],
+    } as unknown as Objetivo;
+    const despues = { ...antes, pasos: [antes.pasos[0], paso('p2', '2027-03-10')] };
+    await datos.guardarAvance(antes, despues);
+    expect(pedidos).toHaveLength(1);
+    expect(pedidos[0].cuerpo).toEqual([
+      {
+        id: 'p2',
+        objetivo_id: 'o1',
+        titulo: 'p2',
+        orden: 1,
+        hecho_en: '2027-03-10',
+        nota: null,
+      },
     ]);
   });
 });

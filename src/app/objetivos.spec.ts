@@ -163,7 +163,7 @@ describe('objetivos', () => {
       empiezaEn: '2027-03-10',
     });
     expect(TestBed.inject(Router).url).toBe('/objetivos?anio=2027');
-    expect(TestBed.inject(Avisos).mensaje()).toBe('Objetivo creado');
+    expect(TestBed.inject(Avisos).mensaje()?.texto).toBe('Objetivo creado');
   });
 
   it('sin lo necesario no avanza, y lleva el foco al error', async () => {
@@ -225,7 +225,7 @@ describe('objetivos', () => {
     expect(datos.borrados).toEqual([]);
     await tocar('Eliminar');
     expect(datos.borrados).toEqual(['o1']);
-    expect(TestBed.inject(Avisos).mensaje()).toBe('Objetivo eliminado');
+    expect(TestBed.inject(Avisos).mensaje()?.texto).toBe('Objetivo eliminado');
   });
 
   it('avisa si el objetivo no existe', async () => {

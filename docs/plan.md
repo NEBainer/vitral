@@ -10,7 +10,7 @@ Una etapa por vez. Cada una termina con algo que se puede usar y probar. Marcá 
 
 ## 1. Entrar
 - [x] Migración aplicada en Supabase.
-- [ ] Ingreso con mail y contraseña, sesión persistente y guard en las rutas.
+- [x] Ingreso con mail y contraseña, sesión persistente y guard en las rutas.
 - [x] Estados de cargando y error con mensajes claros en español.
 - [x] Cerrar sesión.
 
@@ -23,11 +23,11 @@ Mail y contraseña, no link mágico: en iPhone el link abre el navegador y la se
 - [x] Estado vacío que invite a crear el primero.
 
 ## 3. Vitral y avances
-- [ ] Componente `vitral` que dibuja con `construirVitral()`. Se reutiliza en inicio, celebración, cierre y años.
-- [ ] Hoja para anotar avances con el control correcto para cada tipo.
-- [ ] El vidrio nuevo se enciende con transición. Aviso con "Deshacer".
-- [ ] El botón se deshabilita mientras guarda: un doble toque no duplica el avance.
-- [ ] Si falla la red, la hoja queda abierta con lo cargado.
+- [x] Componente `vitral` que dibuja con `construirVitral()`. Se reutiliza en inicio, celebración, cierre y años.
+- [x] Hoja para anotar avances con el control correcto para cada tipo.
+- [x] El vidrio nuevo se enciende con transición. Aviso con "Deshacer".
+- [x] El botón se deshabilita mientras guarda: un doble toque no duplica el avance.
+- [x] Si falla la red, la hoja queda abierta con lo cargado.
 
 ## 4. Sonido y celebración
 - [ ] Servicio de audio según `docs/diseno.md`, con botón para silenciar que se recuerda en el dispositivo.

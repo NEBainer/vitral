@@ -54,3 +54,12 @@ textarea {
   outline: var(--foco) solid var(--acento);
   outline-offset: var(--foco);
 }
+
+/* Acción principal de una pantalla con barra. En el celular queda al alcance del pulgar, justo arriba de la barra. */
+.principal {
+  position: sticky;
+  bottom: calc(var(--alto-barra) + env(safe-area-inset-bottom));
+  margin-top: var(--e-grupo);
+  padding-block: var(--e-relacionado);
+  background: var(--fondo);
+}

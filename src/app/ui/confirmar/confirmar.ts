@@ -1,19 +1,26 @@
-import { Component, ElementRef, input, output, viewChild } from '@angular/core';
+import { Component, input, output, viewChild } from '@angular/core';
 import { Boton } from '../boton/boton';
+import { Hoja } from '../hoja/hoja';
 
-/** Confirmación para algo que no se puede deshacer. `<dialog>` resuelve foco, fondo y Esc. */
+/** Confirmación para algo que no se puede deshacer. */
 @Component({
   selector: 'app-confirmar',
-  imports: [Boton],
+  imports: [Boton, Hoja],
   template: `
-    <dialog #dialogo aria-labelledby="confirmar-titulo" (cancel)="alCancelar($event)">
-      <h2 id="confirmar-titulo">{{ titulo() }}</h2>
+    <app-hoja [titulo]="titulo()" [ocupada]="ocupado()">
       <p>{{ detalle() }}</p>
       @if (error(); as mensaje) {
         <p class="error" role="alert">{{ mensaje }}</p>
       }
       <div class="acciones">
-        <button appBoton variante="neutro" type="button" [disabled]="ocupado()" (click)="cerrar()">
+        <button
+          appBoton
+          variante="neutro"
+          type="button"
+          autofocus
+          [disabled]="ocupado()"
+          (click)="hoja().cerrar()"
+        >
           Cancelar
         </button>
         <button
@@ -26,7 +33,7 @@ import { Boton } from '../boton/boton';
           {{ ocupado() ? accionEnCurso() : accion() }}
         </button>
       </div>
-    </dialog>
+    </app-hoja>
   `,
   styleUrl: './confirmar.css',
 })
@@ -38,18 +45,9 @@ export class Confirmar {
   readonly ocupado = input(false);
   readonly error = input<string | null>(null);
   readonly confirmado = output<void>();
-  private readonly dialogo = viewChild.required<ElementRef<HTMLDialogElement>>('dialogo');
+  protected readonly hoja = viewChild.required(Hoja);
 
   abrir(): void {
-    this.dialogo().nativeElement.showModal();
-  }
-
-  protected cerrar(): void {
-    this.dialogo().nativeElement.close();
-  }
-
-  /** Con el borrado en curso, Esc no cierra: escondería el resultado. */
-  protected alCancelar(evento: Event): void {
-    if (this.ocupado()) evento.preventDefault();
+    this.hoja().abrir();
   }
 }

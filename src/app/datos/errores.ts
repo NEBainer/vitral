@@ -8,6 +8,8 @@ export function mensajeDeError(error: {
   if (error.message === 'LIMITE_CATEGORIA') {
     return 'Esa categoría ya tiene 4 objetivos, que es el máximo. Elegí otra o borrá uno.';
   }
+  // RLS rechaza anotar en un objetivo que ya no existe (se borró en otro dispositivo).
+  if (error.code === '42501' && error.status === 403) return 'Este objetivo ya no existe.';
   if (error.code === 'invalid_credentials') return 'El mail o la contraseña no coinciden.';
   if (error.code === 'email_not_confirmed') return 'Falta confirmar tu mail.';
   // supabase-js usa el estado 0 cuando no hubo respuesta del servidor.

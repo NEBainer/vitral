@@ -166,7 +166,11 @@ describe('borrador', () => {
 
 describe('textos del objetivo', () => {
   const texto = (medicion: Objetivo['medicion'], unidad = '') =>
-    describirMeta({ medicion, unidad, pasos: [{ id: 'p', titulo: 'Uno', hechoEn: null }] });
+    describirMeta({
+      medicion,
+      unidad,
+      pasos: [{ id: 'p', titulo: 'Uno', hechoEn: null, nota: null }],
+    });
 
   it('describe la meta de cada tipo', () => {
     expect(texto({ tipo: 'cantidad', meta: 12 }, 'libros')).toBe('12 libros');

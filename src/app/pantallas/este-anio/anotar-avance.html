@@ -1,0 +1,158 @@
+<app-hoja titulo="¿En qué avanzaste?" [ocupada]="guardando()">
+  @if (anotacion(); as a) {
+    <form novalidate (submit)="guardar($event)">
+      <fieldset>
+        <legend class="solo-lector">Categoría</legend>
+        <div class="chips">
+          @for (c of categorias(); track c.valor) {
+            <label class="chip">
+              <input
+                type="radio"
+                name="anotar-categoria"
+                class="solo-lector"
+                [checked]="categoria() === c.valor"
+                (change)="elegirCategoria(c.valor)"
+              />
+              <span>
+                <span
+                  class="rombo"
+                  aria-hidden="true"
+                  [style.background]="'var(--vidrio-' + c.valor + '-1)'"
+                ></span>
+                {{ c.nombre }}
+              </span>
+            </label>
+          }
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend class="solo-lector">Objetivo</legend>
+        @for (o of opciones(); track o.id) {
+          <label class="opcion">
+            <input
+              type="radio"
+              name="anotar-objetivo"
+              [checked]="objetivo()?.id === o.id"
+              [disabled]="!pide(o, hoy())"
+              (change)="elegirObjetivo(o)"
+            />
+            <span class="titulo">{{ o.titulo }}</span>
+            <span class="resumen">{{ pide(o, hoy()) ? resumen(o) : plazo(o, hoy()) }}</span>
+          </label>
+        }
+      </fieldset>
+
+      @if (objetivo(); as o) {
+        @switch (o.medicion.tipo) {
+          @case ('pasos') {
+            <fieldset [attr.data-falla]="errores().hechos ? '' : null">
+              <legend>¿Qué pasos hiciste?</legend>
+              @for (p of o.pasos; track p.id) {
+                <label class="opcion">
+                  <input
+                    type="checkbox"
+                    [checked]="a.hechos.includes(p.id)"
+                    (change)="tildar(p.id)"
+                  />
+                  <span class="titulo">{{ p.titulo }}</span>
+                </label>
+              }
+              <p class="error" role="alert">{{ errores().hechos }}</p>
+            </fieldset>
+          }
+          @case ('cambio') {
+            <div class="campo">
+              <label for="valor"
+                >¿En cuánto estás?{{ o.unidad ? ' (' + o.unidad + ')' : '' }}</label
+              >
+              <input
+                id="valor"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                [value]="a.valor"
+                [attr.aria-invalid]="!!errores().valor"
+                aria-describedby="valor-error"
+                (input)="poner({ valor: texto($event) })"
+              />
+              <p class="error" id="valor-error">{{ errores().valor }}</p>
+            </div>
+          }
+          @default {
+            <div>
+              <div class="contador">
+                <button
+                  type="button"
+                  aria-label="Restar 1"
+                  [disabled]="!puedeRestar()"
+                  (click)="sumar(-1)"
+                >
+                  −
+                </button>
+                <label class="cantidad">
+                  <span class="solo-lector">Cuánto sumás</span>
+                  <input
+                    id="valor"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    [value]="a.valor"
+                    [attr.aria-invalid]="!!errores().valor"
+                    aria-describedby="valor-error"
+                    (input)="poner({ valor: texto($event) })"
+                  />
+                  <span class="unidad">
+                    {{
+                      o.medicion.tipo === 'cantidad'
+                        ? o.unidad || 'en total'
+                        : a.valor === '1'
+                          ? 'vez'
+                          : 'veces'
+                    }}
+                  </span>
+                </label>
+                <button type="button" aria-label="Sumar 1" (click)="sumar(1)">+</button>
+              </div>
+              <p class="error" id="valor-error">{{ errores().valor }}</p>
+            </div>
+          }
+        }
+      }
+
+      <div class="campo">
+        <label for="fecha">¿Cuándo?</label>
+        <input
+          id="fecha"
+          type="date"
+          [min]="objetivo()?.anio + '-01-01'"
+          [max]="hoy()"
+          [value]="a.fecha"
+          [attr.aria-invalid]="!!errores().fecha"
+          aria-describedby="fecha-error"
+          (change)="poner({ fecha: texto($event) })"
+        />
+        <p class="error" id="fecha-error">{{ errores().fecha }}</p>
+      </div>
+
+      <div class="campo">
+        <label for="nota">Nota (opcional)</label>
+        <input
+          id="nota"
+          type="text"
+          maxlength="500"
+          autocomplete="off"
+          [value]="a.nota"
+          (input)="poner({ nota: texto($event) })"
+        />
+      </div>
+
+      @if (error(); as mensaje) {
+        <p class="error" role="alert">{{ mensaje }}</p>
+      }
+      <button appBoton type="submit" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando…' : 'Guardar avance' }}
+      </button>
+    </form>
+  }
+</app-hoja>

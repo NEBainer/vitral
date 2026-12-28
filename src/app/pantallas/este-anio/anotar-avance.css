@@ -1,0 +1,105 @@
+form {
+  display: grid;
+  gap: var(--e-grupo);
+  padding-top: var(--e-relacionado);
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: var(--e-relacionado);
+  min-height: var(--tacto-min);
+  cursor: pointer;
+}
+
+.opcion:has(input:disabled) {
+  color: var(--tinta-suave);
+  cursor: default;
+}
+
+.opcion input {
+  flex: none;
+  width: var(--icono);
+  height: var(--icono);
+  margin: 0;
+  accent-color: var(--acento);
+}
+
+.titulo {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: var(--peso-fuerte);
+  line-height: 1.3;
+}
+
+.resumen {
+  flex: none;
+  max-width: 45%;
+  color: var(--tinta-suave);
+  font-size: var(--t-meta);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.contador {
+  display: flex;
+  align-items: center;
+  gap: var(--e-grupo);
+}
+
+.contador button {
+  flex: none;
+  width: var(--boton-sumar);
+  height: var(--boton-sumar);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-boton);
+  background: var(--superficie);
+  font-size: var(--t-titulo);
+  font-weight: var(--peso-fuerte);
+  /* Tocar rápido varias veces no debe hacer zoom. */
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.contador button:disabled {
+  color: var(--borde-campo);
+  cursor: default;
+}
+
+.cantidad {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  justify-items: center;
+}
+
+.cantidad input {
+  width: 100%;
+  min-height: var(--tacto-min);
+  padding: 0;
+  border: 0;
+  border-bottom: var(--borde) solid var(--borde-campo);
+  background: none;
+  font-family: var(--fuente-titulo);
+  font-size: var(--t-heroe);
+  font-weight: var(--peso-fuerte);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.cantidad input[aria-invalid='true'] {
+  border-color: var(--peligro);
+}
+
+.unidad {
+  color: var(--tinta-suave);
+  font-size: var(--t-ayuda);
+}
+
+@media (hover: hover) {
+  .contador button:hover:not(:disabled) {
+    background: var(--linea);
+  }
+}

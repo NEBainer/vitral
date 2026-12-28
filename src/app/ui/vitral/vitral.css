@@ -1,0 +1,31 @@
+:host,
+svg {
+  display: block;
+  width: 100%;
+}
+
+path,
+circle {
+  stroke: var(--plomo);
+}
+
+.vidrio {
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  transition: fill var(--dur-vidrio) var(--entra);
+}
+
+.plomo {
+  fill: none;
+  stroke-linecap: round;
+}
+
+circle {
+  fill: var(--fondo);
+  stroke-width: 5;
+  transition: fill var(--dur-vidrio) var(--entra);
+}
+
+.completo {
+  fill: var(--centro-completo);
+}

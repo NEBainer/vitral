@@ -5,7 +5,8 @@ import { Categoria, Cierre, Medicion } from '../dominio/tipos';
 import { mensajeDeError } from './errores';
 import { SUPABASE } from './supabase';
 
-const COLUMNAS = '*, avances(id, fecha, valor, nota), pasos(id, titulo, orden, hecho_en)' as const;
+const COLUMNAS =
+  '*, avances(id, fecha, valor, nota), pasos(id, titulo, orden, hecho_en, nota)' as const;
 
 /** Una fila de `objetivos` como la devuelve Supabase. */
 interface Fila {
@@ -25,7 +26,13 @@ interface Fila {
   dificultad: Dificultad | null;
   cierre: Cierre | null;
   avances: { id: string; fecha: string; valor: number; nota: string | null }[];
-  pasos: { id: string; titulo: string; orden: number; hecho_en: string | null }[];
+  pasos: {
+    id: string;
+    titulo: string;
+    orden: number;
+    hecho_en: string | null;
+    nota: string | null;
+  }[];
 }
 
 /** Lee y guarda objetivos. Al leer lanza un Error con el mensaje; al guardar lo devuelve. */
@@ -83,6 +90,48 @@ export class DatosObjetivos {
   async borrar(id: string): Promise<string | null> {
     const { error, status } = await this.supabase.from('objetivos').delete().eq('id', id);
     return error ? mensajeDeError({ ...error, status }) : null;
+  }
+
+  /**
+   * Guarda lo que cambió entre dos versiones del objetivo. Deshacer es lo mismo al revés, y
+   * repetirlo no duplica nada.
+   */
+  async guardarAvance(antes: Objetivo, despues: Objetivo): Promise<string | null> {
+    const nuevos = despues.avances.filter((a) => !antes.avances.some((x) => x.id === a.id));
+    const quitados = antes.avances.filter((a) => !despues.avances.some((x) => x.id === a.id));
+    const objetivo_id = despues.id;
+    const consultas = [];
+    if (nuevos.length > 0) {
+      const filas = nuevos.map(({ id, fecha, valor, nota }) => ({
+        id,
+        objetivo_id,
+        fecha,
+        valor,
+        nota,
+      }));
+      consultas.push(this.supabase.from('avances').upsert(filas));
+    }
+    if (quitados.length > 0) {
+      const ids = quitados.map((a) => a.id);
+      consultas.push(this.supabase.from('avances').delete().in('id', ids));
+    }
+    const pasos = despues.pasos
+      .map((p, orden) => ({ p, orden, previo: antes.pasos.find((x) => x.id === p.id) }))
+      .filter(({ p, previo }) => p.hechoEn !== previo?.hechoEn || p.nota !== previo?.nota)
+      .map(({ p, orden }) => ({
+        id: p.id,
+        objetivo_id,
+        titulo: p.titulo,
+        orden,
+        hecho_en: p.hechoEn,
+        nota: p.nota,
+      }));
+    if (pasos.length > 0) consultas.push(this.supabase.from('pasos').upsert(pasos));
+    for (const consulta of consultas) {
+      const { error, status } = await consulta;
+      if (error) return mensajeDeError({ ...error, status });
+    }
+    return null;
   }
 
   private async guardarPasos(b: Borrador): Promise<string | null> {
@@ -161,6 +210,6 @@ function aObjetivo(f: Fila): Objetivo {
     avances: f.avances,
     pasos: [...f.pasos]
       .sort((a, b) => a.orden - b.orden)
-      .map((p) => ({ id: p.id, titulo: p.titulo, hechoEn: p.hecho_en })),
+      .map((p) => ({ id: p.id, titulo: p.titulo, hechoEn: p.hecho_en, nota: p.nota })),
   };
 }

@@ -76,15 +76,6 @@ section > p {
   margin-top: var(--e-relacionado);
 }
 
-/* En el celular queda al alcance del pulgar, justo arriba de la barra. */
-.principal {
-  position: sticky;
-  bottom: calc(var(--alto-barra) + env(safe-area-inset-bottom));
-  margin-top: var(--e-grupo);
-  padding-block: var(--e-relacionado);
-  background: var(--fondo);
-}
-
 @media (hover: hover) {
   .fila:hover .titulo,
   .fila:hover .editar {
