@@ -24,6 +24,7 @@ const objetivo = (cambios: Partial<Objetivo>): Objetivo => ({
   terminaEn: '2027-12-31',
   dificultad: null,
   cierre: null,
+  aprendizaje: null,
   avances: [],
   pasos: [],
   ...cambios,

@@ -32,6 +32,11 @@
     </a>
   </div>
 } @else {
+  @if (cerrado()) {
+    <p class="cerrado">
+      Cerraste {{ elegido() }}. <a [routerLink]="['/anios', elegido()]">Ver el año</a>
+    </p>
+  }
   <div class="categorias">
     @for (grupo of grupos(); track grupo.categoria) {
       <section [attr.aria-labelledby]="'cat-' + grupo.categoria">
@@ -51,7 +56,12 @@
                 <a class="fila" [routerLink]="['/objetivos', objetivo.id]">
                   <span class="textos">
                     <span class="titulo">{{ objetivo.titulo }}</span>
-                    <span class="ayuda">{{ meta(objetivo) }} · {{ plazo(objetivo, hoy) }}</span>
+                    <span class="ayuda"
+                      >{{ meta(objetivo) }} ·
+                      {{
+                        objetivo.cierre ? nombreCierre[objetivo.cierre] : plazo(objetivo, hoy)
+                      }}</span
+                    >
                   </span>
                   <span class="ver">Ver</span>
                 </a>
@@ -59,7 +69,11 @@
             }
           </ul>
         }
-        @if (grupo.objetivos.length < maximo) {
+        @if (cerrado()) {
+          @if (grupo.objetivos.length === 0) {
+            <p class="ayuda">Sin objetivos este año.</p>
+          }
+        } @else if (grupo.objetivos.length < maximo) {
           <a
             appBoton
             variante="texto"
@@ -74,7 +88,7 @@
       </section>
     }
   </div>
-  @if (!todoLleno()) {
+  @if (!todoLleno() && !cerrado()) {
     <div class="principal">
       <a appBoton routerLink="/objetivos/nuevo" [queryParams]="{ anio: elegido() }">
         Nuevo objetivo

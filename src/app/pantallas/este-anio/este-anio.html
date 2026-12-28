@@ -31,7 +31,7 @@
         <ul>
           @for (fila of filas(); track fila.categoria) {
             <li>
-              @if (fila.barras.length === 0) {
+              @if (fila.barras.length === 0 && !cerrado()) {
                 <a
                   class="fila"
                   routerLink="/objetivos/nuevo"
@@ -73,8 +73,18 @@
             </li>
           }
         </ul>
-        @if (activos()) {
+        @if (cerrado()) {
+          <p class="ayuda">Cerraste {{ anio() }}: {{ cumplidos() }}.</p>
           <div class="principal">
+            <a appBoton [routerLink]="['/anios', anio()]">Ver mi {{ anio() }}</a>
+          </div>
+        } @else if (activos()) {
+          <div class="principal pareja">
+            @if (cerrable()) {
+              <a appBoton variante="neutro" [routerLink]="['/cierre', anio()]">
+                Cerrar {{ anio() }}
+              </a>
+            }
             <button
               appBoton
               type="button"
@@ -84,8 +94,10 @@
               Anotar avance
             </button>
           </div>
-        } @else {
+        } @else if (empiezan()) {
           <p class="ayuda">Tus objetivos empiezan en {{ empiezan() }}. Ahí vas a poder anotar.</p>
+        } @else {
+          <p class="ayuda">Ya cerraste los objetivos que tenías. Cuando quieras, sumá otro.</p>
         }
       </div>
     }

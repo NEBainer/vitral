@@ -200,4 +200,30 @@ describe('datos de objetivos', () => {
     expect(pedidos).toHaveLength(1);
     expect(pedidos[0].cuerpo).toEqual([{ ...avance('a1', 3), objetivo_id: 'o1' }]);
   });
+
+  it('cierra con su fecha, y sin elegir guarda solo lo escrito', async () => {
+    const { datos, pedidos } = preparar(() => ({ status: 200, cuerpo: [{ id: 'o1' }] }));
+    expect(await datos.guardarCierre('o1', 'a_medias', ' Con fecha fija. ')).toBeNull();
+    expect(pedidos[0].consulta).toContain('id=eq.o1');
+    expect(pedidos[0].cuerpo).toEqual({
+      cierre: 'a_medias',
+      aprendizaje: 'Con fecha fija.',
+      cerrado_en: expect.any(String),
+    });
+    await datos.guardarCierre('o1', null, '');
+    expect(pedidos[1].cuerpo).toEqual({ cierre: null, aprendizaje: null, cerrado_en: null });
+  });
+
+  it('avisa si el objetivo a cerrar ya no existe', async () => {
+    const { datos } = preparar(() => ({ status: 200, cuerpo: [] }));
+    expect(await datos.guardarCierre('o1', 'cumplido', '')).toBe('Este objetivo ya no existe.');
+  });
+
+  it('reabre todo en un pedido y conserva lo escrito', async () => {
+    const { datos, pedidos } = preparar(() => ({ status: 204 }));
+    expect(await datos.reabrir(['o1', 'o2'])).toBeNull();
+    expect(pedidos).toHaveLength(1);
+    expect(pedidos[0].consulta).toContain('id=in.(o1,o2)');
+    expect(pedidos[0].cuerpo).toEqual({ cierre: null, cerrado_en: null });
+  });
 });

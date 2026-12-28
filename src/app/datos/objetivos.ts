@@ -25,6 +25,7 @@ interface Fila {
   termina_en: string;
   dificultad: Dificultad | null;
   cierre: Cierre | null;
+  aprendizaje: string | null;
   avances: { id: string; fecha: string; valor: number; nota: string | null }[];
   pasos: {
     id: string;
@@ -45,6 +46,17 @@ export class DatosObjetivos {
       .from('objetivos')
       .select(COLUMNAS)
       .eq('anio', anio)
+      .order('orden')
+      .order('creado_en');
+    if (error) throw new Error(mensajeDeError({ ...error, status }));
+    return (data as Fila[]).map(aObjetivo);
+  }
+
+  /** Todos los años, para la galería. */
+  async traerTodos(): Promise<Objetivo[]> {
+    const { data, error, status } = await this.supabase
+      .from('objetivos')
+      .select(COLUMNAS)
       .order('orden')
       .order('creado_en');
     if (error) throw new Error(mensajeDeError({ ...error, status }));
@@ -137,6 +149,35 @@ export class DatosObjetivos {
     return null;
   }
 
+  /** Con `cierre` en null guarda solo lo escrito: sirve para dejar el recorrido por la mitad. */
+  async guardarCierre(
+    id: string,
+    cierre: Cierre | null,
+    aprendizaje: string,
+  ): Promise<string | null> {
+    const { data, error, status } = await this.supabase
+      .from('objetivos')
+      .update({
+        cierre,
+        aprendizaje: aprendizaje.trim() || null,
+        // Es un instante, no un día: acá sí va en UTC.
+        cerrado_en: cierre && new Date().toISOString(),
+      })
+      .eq('id', id)
+      .select('id');
+    if (error) return mensajeDeError({ ...error, status });
+    return data.length === 0 ? 'Este objetivo ya no existe.' : null;
+  }
+
+  /** Un solo pedido para todos: no puede quedar un año reabierto a medias. */
+  async reabrir(ids: readonly string[]): Promise<string | null> {
+    const { error, status } = await this.supabase
+      .from('objetivos')
+      .update({ cierre: null, cerrado_en: null })
+      .in('id', ids);
+    return error ? mensajeDeError({ ...error, status }) : null;
+  }
+
   private async guardarPasos(b: Borrador): Promise<string | null> {
     const pasos = pasosDe(b);
     if (pasos.length === 0) return null;
@@ -210,6 +251,7 @@ function aObjetivo(f: Fila): Objetivo {
     terminaEn: f.termina_en,
     dificultad: f.dificultad,
     cierre: f.cierre,
+    aprendizaje: f.aprendizaje,
     avances: f.avances,
     pasos: [...f.pasos]
       .sort((a, b) => a.orden - b.orden)

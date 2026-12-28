@@ -1,6 +1,7 @@
 import { Component, computed, inject, input, resource } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { DatosObjetivos } from '../../datos/objetivos';
+import { estaCerrado, NOMBRE_CIERRE } from '../../dominio/cierre';
 import { aniosParaCargar, hoyLocal } from '../../dominio/fechas';
 import { describirMeta, describirPlazo, NOMBRE_CATEGORIA } from '../../dominio/objetivo';
 import { CATEGORIAS } from '../../dominio/tipos';
@@ -28,6 +29,7 @@ export class Objetivos {
   protected readonly maximo = MAX_OBJETIVOS_POR_CATEGORIA;
   protected readonly meta = describirMeta;
   protected readonly plazo = describirPlazo;
+  protected readonly nombreCierre = NOMBRE_CIERRE;
 
   protected readonly elegido = computed(
     () => this.anios.find((a) => a.texto === this.anio())?.valor ?? this.anios[0].valor,
@@ -45,6 +47,14 @@ export class Objetivos {
     }));
   });
   protected readonly vacio = computed(() => this.grupos().every((g) => g.objetivos.length === 0));
+  /** Sumar un objetivo reabriría el año sin querer. */
+  protected readonly cerrado = computed(() =>
+    estaCerrado(
+      this.elegido(),
+      this.grupos().flatMap((g) => g.objetivos),
+      this.hoy,
+    ),
+  );
   protected readonly todoLleno = computed(() =>
     this.grupos().every((g) => g.objetivos.length >= MAX_OBJETIVOS_POR_CATEGORIA),
   );

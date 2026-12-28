@@ -50,6 +50,11 @@ Desde el 1 de diciembre aparece "Cerrar 2027" en la pantalla del año. Se recorr
 
 Con todo cerrado, el año pasa a solo lectura en la interfaz, con opción de reabrir.
 
+- Un objetivo cerrado queda en solo lectura y no pide avances. Se puede reabrir solo ese o el año entero. Reabrir conserva lo escrito en "¿Qué te llevás?"; al reabrir el año, lo marcado "Ya no era para mí" sigue cerrado.
+- El año cuenta como cerrado recién desde el 1 de diciembre: descartar el único objetivo en marzo no lo cierra.
+- "5 de 9 cumplidos" cuenta lo que la persona eligió al cerrar, no el progreso calculado.
+- Con el año cerrado, en diciembre la pantalla principal pasa al próximo si ya tiene objetivos.
+
 ## Años
 Galería de vitrales, uno por año, con "5 de 9 cumplidos". Al tocar uno se ven sus objetivos y aprendizajes.
 

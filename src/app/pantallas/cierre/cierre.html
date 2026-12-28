@@ -1,0 +1,104 @@
+<main>
+  @if (vista.isLoading()) {
+    <p class="estado" role="status">Cargando el año…</p>
+  } @else if (vista.error(); as falla) {
+    <div class="estado">
+      <p role="alert">{{ falla.message }}</p>
+      <button appBoton variante="neutro" type="button" (click)="vista.reload()">
+        Probar de nuevo
+      </button>
+    </div>
+  } @else if (objetivos().length === 0 || !habilitado()) {
+    <div class="estado">
+      <h1>Cierre de {{ anio() }}</h1>
+      <p>
+        {{
+          objetivos().length === 0
+            ? 'Ese año no tiene objetivos para cerrar.'
+            : 'Lo vas a poder cerrar desde el 1 de diciembre.'
+        }}
+      </p>
+      <a appBoton routerLink="/anios">Ver tus años</a>
+    </div>
+  } @else if (cerrado()) {
+    <div class="final">
+      <app-vitral [objetivos]="completo()" />
+      <div>
+        <h1 tabindex="-1">Cerraste {{ anio() }}</h1>
+        <p class="balance">{{ cumplidos() }}. Tu vitral queda guardado.</p>
+      </div>
+      <div class="acciones">
+        <a appBoton [routerLink]="['/anios', anio()]">Ver mi {{ anio() }}</a>
+      </div>
+    </div>
+  } @else if (actual(); as o) {
+    <header>
+      @if (indice() > 0) {
+        <button
+          class="volver"
+          type="button"
+          aria-label="Objetivo anterior"
+          title="Objetivo anterior"
+          [disabled]="guardando()"
+          (click)="anterior()"
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" /></svg>
+        </button>
+      }
+      <span class="paso"
+        >Cierre de {{ anio() }}, objetivo {{ indice() + 1 }} de {{ objetivos().length }}</span
+      >
+    </header>
+    <form novalidate (submit)="guardar($event)">
+      <app-vitral aria-hidden="true" [objetivos]="tramo()" />
+      <div class="campos">
+        <div>
+          <h1 tabindex="-1">{{ o.titulo }}</h1>
+          <p class="balance">{{ balance(o) }} ¿Cómo lo cerrás?</p>
+        </div>
+        <fieldset [disabled]="guardando()" [attr.aria-describedby]="falta() ? 'falta' : null">
+          <legend class="solo-lector">Cómo lo cerrás</legend>
+          <div class="opciones">
+            @for (opcion of opciones; track opcion.valor) {
+              <label>
+                <input
+                  class="solo-lector"
+                  type="radio"
+                  name="cierre"
+                  [checked]="respuesta().cierre === opcion.valor"
+                  (change)="poner({ cierre: opcion.valor })"
+                />
+                <span>{{ opcion.texto }}</span>
+              </label>
+            }
+          </div>
+          @if (falta()) {
+            <p class="error" id="falta" role="alert">Elegí cómo lo cerrás.</p>
+          }
+        </fieldset>
+        <div class="campo">
+          <label for="aprendizaje">¿Qué te llevás? (opcional)</label>
+          <textarea
+            id="aprendizaje"
+            rows="3"
+            maxlength="1000"
+            [value]="respuesta().aprendizaje"
+            [readOnly]="guardando()"
+            (input)="poner({ aprendizaje: texto($event) })"
+          ></textarea>
+        </div>
+      </div>
+      <div class="acciones">
+        @if (error(); as mensaje) {
+          <p class="error" role="alert">{{ mensaje }}</p>
+        }
+        <button appBoton type="submit" [disabled]="guardando()">
+          {{ guardando() && !saliendo() ? 'Guardando…' : 'Guardar y seguir' }}
+        </button>
+        <button appBoton variante="texto" type="button" [disabled]="guardando()" (click)="salir()">
+          {{ saliendo() ? 'Guardando…' : salirIgual() ? 'Salir sin guardar' : 'Seguir otro día' }}
+        </button>
+      </div>
+    </form>
+  }
+</main>

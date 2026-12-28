@@ -21,6 +21,7 @@ const libros: Objetivo = {
   terminaEn: '2027-12-31',
   dificultad: null,
   cierre: null,
+  aprendizaje: null,
   avances: [
     { id: 'a1', fecha: '2027-01-20', valor: 1, nota: 'Rayuela' },
     { id: 'a2', fecha: '2027-03-05', valor: 2, nota: null },

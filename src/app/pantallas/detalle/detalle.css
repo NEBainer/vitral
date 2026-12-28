@@ -115,6 +115,27 @@ h1 {
   margin-top: var(--e-minimo);
 }
 
+.cierre {
+  margin-top: var(--e-seccion);
+  padding-top: var(--e-grupo);
+  border-top: var(--borde) solid var(--linea);
+}
+
+.rotulo {
+  margin-top: var(--e-relacionado);
+  color: var(--tinta-suave);
+  font-size: var(--t-meta);
+}
+
+.aprendizaje {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.descartar {
+  margin-top: var(--e-relacionado);
+}
+
 .vacio {
   margin-top: var(--e-relacionado);
 }

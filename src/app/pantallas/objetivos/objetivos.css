@@ -16,6 +16,17 @@
   margin-top: var(--e-seccion);
 }
 
+.cerrado {
+  margin-top: var(--e-grupo);
+}
+
+.cerrado a {
+  display: inline-block;
+  padding-block: var(--e-relacionado);
+  color: var(--acento);
+  font-weight: var(--peso-fuerte);
+}
+
 .categorias {
   display: grid;
   gap: var(--e-seccion);

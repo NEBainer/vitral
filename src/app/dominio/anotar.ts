@@ -21,13 +21,16 @@ export const progresoDe = (o: Objetivo): number => calcularProgreso(o.medicion, 
 export const enVitral = (objetivos: readonly Objetivo[]): ObjetivoEnVitral[] =>
   objetivos.map((o) => ({ id: o.id, categoria: o.categoria, progreso: progresoDe(o) }));
 
-/** Un objetivo que todavía no empezó no pide avances. */
-export const pideAvances = (o: Objetivo, hoy: string): boolean => o.empiezaEn <= hoy;
+/** Un objetivo que todavía no empezó, o que ya se cerró, no pide avances. */
+export const pideAvances = (o: Objetivo, hoy: string): boolean =>
+  o.empiezaEn <= hoy && o.cierre === null;
 
 export function anotacionNueva(id: string, o: Objetivo, hoy: string): Anotacion {
+  const ultimoDia = `${o.anio}-12-31`;
   return {
     id,
-    fecha: hoy,
+    // Al completar un año que ya pasó, hoy no es una fecha válida.
+    fecha: hoy > ultimoDia ? ultimoDia : hoy,
     // En cambio se anota el valor medido: no hay uno razonable para suponer.
     valor: o.medicion.tipo === 'cambio' ? '' : '1',
     nota: '',

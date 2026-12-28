@@ -16,6 +16,8 @@ export interface Objetivo {
   terminaEn: string;
   dificultad: Dificultad | null;
   cierre: Cierre | null;
+  /** "¿Qué te llevás?". Puede estar escrito antes de cerrar. */
+  aprendizaje: string | null;
   avances: (Avance & { id: string; nota: string | null })[];
   pasos: (Paso & { id: string; titulo: string; nota: string | null })[];
 }

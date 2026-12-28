@@ -93,6 +93,20 @@ ul {
   transition: width var(--dur-vidrio) var(--entra);
 }
 
+.pareja {
+  display: flex;
+  gap: var(--e-relacionado);
+}
+
+/* Cerrar el año acompaña; anotar sigue siendo lo principal. */
+.pareja a {
+  flex: 1;
+}
+
+.pareja button {
+  flex: 2;
+}
+
 .lado > .ayuda {
   margin-top: var(--e-grupo);
 }

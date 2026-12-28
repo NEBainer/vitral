@@ -2,7 +2,7 @@ import { Component, input, output, viewChild } from '@angular/core';
 import { Boton } from '../boton/boton';
 import { Hoja } from '../hoja/hoja';
 
-/** Confirmación para algo que no se puede deshacer. */
+/** Confirmación para algo que no se puede deshacer, o que cuesta rehacer. */
 @Component({
   selector: 'app-confirmar',
   imports: [Boton, Hoja],
@@ -25,7 +25,7 @@ import { Hoja } from '../hoja/hoja';
         </button>
         <button
           appBoton
-          variante="peligro"
+          [variante]="variante()"
           type="button"
           [disabled]="ocupado()"
           (click)="confirmado.emit()"
@@ -42,6 +42,7 @@ export class Confirmar {
   readonly detalle = input.required<string>();
   readonly accion = input.required<string>();
   readonly accionEnCurso = input.required<string>();
+  readonly variante = input<'peligro' | 'primario'>('peligro');
   readonly ocupado = input(false);
   readonly error = input<string | null>(null);
   readonly confirmado = output<void>();
@@ -49,5 +50,9 @@ export class Confirmar {
 
   abrir(): void {
     this.hoja().abrir();
+  }
+
+  cerrar(): void {
+    this.hoja().cerrar();
   }
 }

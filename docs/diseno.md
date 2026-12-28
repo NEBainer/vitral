@@ -16,6 +16,7 @@ El vitral es lo único llamativo. Todo lo demás es blanco, tinta y un azul para
 | `07-nuevo-paso-2.png` | `/objetivos/nuevo` | Crear objetivo |
 | `08-cierre.png` | `/cierre/:anio` | Guardar y seguir |
 | `09-anios.png` | `/anios` | — |
+| sin mockup | `/anios/:anio` | Cerrar 2027 (desde diciembre) |
 | `10-cantidades.png` | referencia | El vitral con 5, 8 y 13 objetivos |
 
 Sin mockup: `/ingresar` y `/objetivos` (lista por categoría). Se arman con los mismos componentes.

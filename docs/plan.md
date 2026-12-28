@@ -47,9 +47,9 @@ Mail y contraseña, no link mágico: en iPhone el link abre el navegador y la se
 - [x] Hasta la mitad se muestra lo hecho; pasada la mitad, lo que falta.
 
 ## 7. Cierre y años
-- [ ] Recorrido de cierre que se puede retomar.
-- [ ] Galería de años y vista de un año cerrado.
-- [ ] Exportar un año a JSON, como respaldo.
+- [x] Recorrido de cierre que se puede retomar.
+- [x] Galería de años y vista de un año cerrado.
+- [x] Exportar un año a JSON, como respaldo.
 
 ## 8. Compartir
 - [ ] Definir antes: ¿el otro ve solo el progreso o también notas y "por qué"? Diseñar permisos y tests de RLS antes que la pantalla.

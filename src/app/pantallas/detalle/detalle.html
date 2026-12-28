@@ -2,14 +2,18 @@
   <header>
     <a
       class="volver"
-      aria-label="Volver a objetivos"
-      routerLink="/objetivos"
-      [queryParams]="{ anio: datosVista()?.objetivo?.anio }"
+      [attr.aria-label]="volver().rotulo"
+      [routerLink]="volver().ruta"
+      [queryParams]="volver().consulta"
     >
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" /></svg>
     </a>
     @if (datosVista(); as v) {
-      <a class="editar" [routerLink]="['/objetivos', v.objetivo.id, 'editar']">Editar objetivo</a>
+      @if (!v.cerrado) {
+        <a class="editar" [routerLink]="['/objetivos', v.objetivo.id, 'editar']">
+          Editar objetivo
+        </a>
+      }
     }
   </header>
 
@@ -54,19 +58,45 @@
         @if (v.ritmo) {
           <p class="ayuda">{{ v.ritmo }}</p>
         }
+        @if (v.cerrado) {
+          <div class="cierre">
+            @if (v.objetivo.aprendizaje) {
+              <p class="rotulo">Lo que te llevaste</p>
+              <p class="aprendizaje">{{ v.objetivo.aprendizaje }}</p>
+            }
+            @if (errorReabrir(); as mensaje) {
+              <p class="error" role="alert">{{ mensaje }}</p>
+            }
+            <button
+              appBoton
+              variante="texto"
+              type="button"
+              [disabled]="reabriendo()"
+              (click)="reabrir(v.objetivo)"
+            >
+              {{ reabriendo() ? 'Reabriendo…' : 'Reabrir objetivo' }}
+            </button>
+          </div>
+        }
       </div>
 
       <section aria-labelledby="historial">
         <h2 id="historial">Tus avances</h2>
         @if (v.historial.length === 0) {
-          <p class="ayuda vacio">Acá va a quedar cada avance que anotes, con su nota.</p>
+          <p class="ayuda vacio">
+            {{
+              v.cerrado
+                ? 'Quedó sin avances anotados.'
+                : 'Acá va a quedar cada avance que anotes, con su nota.'
+            }}
+          </p>
         } @else {
           <ul>
             @for (r of v.historial; track r.id) {
               <li>
                 <button
                   type="button"
-                  [disabled]="registro()?.deshaciendo()"
+                  [disabled]="v.cerrado || registro()?.deshaciendo()"
                   (click)="registro()?.editar(v.objetivo, r.id)"
                 >
                   <span class="dia">{{ r.dia }}</span>
@@ -76,11 +106,25 @@
                       <span class="ayuda">{{ r.nota }}</span>
                     }
                   </span>
-                  <span class="corregir">Editar</span>
+                  @if (!v.cerrado) {
+                    <span class="corregir">Editar</span>
+                  }
                 </button>
               </li>
             }
           </ul>
+        }
+        @if (!v.cerrado) {
+          <button
+            class="descartar"
+            appBoton
+            variante="texto"
+            type="button"
+            [disabled]="registro()?.deshaciendo()"
+            (click)="cerrar()?.abrir(v.objetivo)"
+          >
+            Ya no es para mí
+          </button>
         }
       </section>
 
@@ -102,6 +146,7 @@
       salida="Volver al objetivo"
       (cambiado)="reemplazar($event)"
     />
+    <app-cerrar-objetivo (cerrado)="alCerrar($event)" />
   } @else {
     <div class="estado">
       <p>Este objetivo no existe o ya lo borraste.</p>

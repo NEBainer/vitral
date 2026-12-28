@@ -31,7 +31,13 @@ export const routes: Routes = [
     loadComponent: formularioObjetivo,
   },
   {
-    // Las pantallas sin barra (ingresar, alta, detalle) van fuera de este grupo.
+    path: 'cierre/:anio',
+    title: 'Cierre de año | Vitral',
+    canActivate: [conSesion],
+    loadComponent: () => import('./pantallas/cierre/cierre').then((m) => m.CierreAnio),
+  },
+  {
+    // Las pantallas sin barra (ingresar, alta, detalle, cierre) van fuera de este grupo.
     path: '',
     component: Marco,
     canActivate: [conSesion],
@@ -51,6 +57,11 @@ export const routes: Routes = [
         path: 'anios',
         title: 'Años | Vitral',
         loadComponent: () => import('./pantallas/anios/anios').then((m) => m.Anios),
+      },
+      {
+        path: 'anios/:anio',
+        title: 'Un año | Vitral',
+        loadComponent: () => import('./pantallas/anio/anio').then((m) => m.Anio),
       },
     ],
   },

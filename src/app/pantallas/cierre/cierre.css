@@ -1,0 +1,185 @@
+main {
+  display: flex;
+  flex-direction: column;
+  max-width: calc(var(--ancho-lectura) + var(--margen) * 2);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(var(--e-grupo) + env(safe-area-inset-top)) var(--margen) 0;
+}
+
+.estado {
+  display: grid;
+  gap: var(--e-grupo);
+  margin-top: var(--e-seccion);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  min-height: var(--tacto-min);
+}
+
+.volver {
+  display: grid;
+  place-items: center;
+  width: var(--tacto-min);
+  height: var(--tacto-min);
+  /* La flecha se alinea con el texto; el área tocable sobresale. */
+  margin-left: calc(var(--e-relacionado) * -1.5);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-chip);
+  background: none;
+  cursor: pointer;
+}
+
+.volver svg {
+  width: var(--icono);
+  height: var(--icono);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.paso {
+  margin-left: auto;
+  color: var(--tinta-suave);
+  font-size: var(--t-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+form,
+.final {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--e-grupo);
+}
+
+.final {
+  gap: var(--e-seccion);
+  padding-top: var(--e-seccion);
+}
+
+app-vitral {
+  max-width: var(--ancho-vitral-chico);
+  margin-inline: auto;
+}
+
+.final app-vitral {
+  max-width: var(--ancho-vitral);
+}
+
+.campos {
+  display: grid;
+  gap: var(--e-seccion);
+}
+
+h1 {
+  overflow-wrap: anywhere;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* Recibe el foco por código para que se lea, no para usarlo. */
+h1:focus {
+  outline: none;
+}
+
+.balance {
+  margin-top: var(--e-relacionado);
+  color: var(--tinta-suave);
+}
+
+.opciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--e-relacionado);
+}
+
+.opciones label {
+  position: relative;
+}
+
+.opciones span {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-height: var(--boton-sumar);
+  padding: 0 var(--radio-boton);
+  border-radius: var(--radio-boton);
+  background: var(--superficie);
+  font-weight: var(--peso-fuerte);
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.opciones input:checked + span {
+  background: var(--tinta);
+  color: var(--fondo);
+}
+
+.opciones input:focus-visible + span {
+  outline: var(--foco) solid var(--acento);
+  outline-offset: var(--foco);
+}
+
+fieldset .error {
+  margin-top: var(--e-relacionado);
+}
+
+.acciones {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: var(--e-relacionado);
+  margin-top: auto;
+  padding: var(--e-relacionado) 0 calc(var(--e-relacionado) + env(safe-area-inset-bottom));
+  background: var(--fondo);
+}
+
+.final .acciones {
+  padding-bottom: calc(var(--e-seccion) + env(safe-area-inset-bottom));
+}
+
+@media (hover: hover) {
+  .volver:hover,
+  .opciones input:not(:checked, :disabled) + span:hover {
+    background: var(--linea);
+  }
+}
+
+@media (min-width: 1024px) {
+  main {
+    max-width: var(--ancho-contenido);
+    min-height: 0;
+    padding-block: calc(var(--e-seccion) * 2);
+  }
+
+  form,
+  .final {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    gap: var(--e-seccion) calc(var(--e-seccion) * 2);
+    margin-top: var(--e-seccion);
+  }
+
+  app-vitral,
+  .final app-vitral {
+    grid-row: 1 / 3;
+    max-width: none;
+  }
+
+  .final > div:first-of-type {
+    align-self: end;
+  }
+
+  .acciones {
+    position: static;
+    align-content: start;
+    margin: 0;
+  }
+}

@@ -1,0 +1,78 @@
+<header>
+  <a class="volver" aria-label="Volver a tus años" routerLink="/anios">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4L6.5 10l6 6" /></svg>
+  </a>
+  <h1>{{ anio() }}</h1>
+  @if (objetivos().length > 0) {
+    <span class="cuenta">{{ resumen() }}</span>
+  }
+</header>
+
+@if (vista.isLoading()) {
+  <p class="estado" role="status">Cargando el año…</p>
+} @else if (vista.error(); as falla) {
+  <div class="estado">
+    <p role="alert">{{ falla.message }}</p>
+    <button appBoton variante="neutro" type="button" (click)="vista.reload()">
+      Probar de nuevo
+    </button>
+  </div>
+} @else if (objetivos().length === 0) {
+  <div class="estado">
+    <p>Ese año no tiene objetivos.</p>
+    <a appBoton routerLink="/anios">Ver tus años</a>
+  </div>
+} @else {
+  <div class="contenido">
+    <app-vitral [objetivos]="vitral()" />
+    <div class="lado">
+      <ul>
+        @for (fila of filas(); track fila.id) {
+          <li>
+            <a [routerLink]="['/objetivos', fila.id]">
+              <span
+                class="rombo"
+                aria-hidden="true"
+                [style.background]="'var(--vidrio-' + fila.categoria + '-1)'"
+              ></span>
+              <span class="textos">
+                <span class="titulo">{{ fila.titulo }}</span>
+                <span class="ayuda">{{ fila.detalle }}</span>
+                @if (fila.aprendizaje) {
+                  <span class="aprendizaje">«{{ fila.aprendizaje }}»</span>
+                }
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+      <div class="acciones">
+        <button appBoton variante="texto" type="button" (click)="exportar()">
+          Exportar {{ anio() }}
+        </button>
+        @if (cerrado()) {
+          <button appBoton variante="texto" type="button" (click)="confirmarReapertura()">
+            Reabrir {{ anio() }}
+          </button>
+        }
+      </div>
+      @if (cerrable()) {
+        <div class="principal">
+          <a appBoton [routerLink]="['/cierre', anio()]">
+            {{ empezado() ? 'Seguir cerrando' : 'Cerrar' }} {{ anio() }}
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+  <app-confirmar
+    [titulo]="'¿Reabrir ' + anio() + '?'"
+    detalle="Vas a poder corregir objetivos y avances. Lo que escribiste se conserva, pero para cerrarlo de nuevo hay que volver a elegir cómo terminó cada uno."
+    accion="Reabrir"
+    accionEnCurso="Reabriendo…"
+    variante="primario"
+    [ocupado]="reabriendo()"
+    [error]="errorReabrir()"
+    (confirmado)="reabrir()"
+  />
+}

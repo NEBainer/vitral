@@ -80,6 +80,7 @@
   --ancho-lectura: 560px;
   --ancho-hoja: 480px;
   --ancho-vitral: 318px;
+  --ancho-vitral-chico: 210px; /* recorrido de cierre */
   --ancho-barras: 168px; /* las reparten los objetivos de una categoría */
   --alto-avance: 12px;
   --boton-sumar: 56px;

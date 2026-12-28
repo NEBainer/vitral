@@ -76,7 +76,7 @@ export class AnotarAvance {
     ).map((valor) => ({ valor, nombre: NOMBRE_CATEGORIA[valor] })),
   );
   protected readonly opciones = computed(() =>
-    this.objetivos().filter((o) => o.categoria === this.categoria()),
+    this.objetivos().filter((o) => o.categoria === this.categoria() && o.cierre === null),
   );
   protected readonly errores = computed<ErroresAnotacion>(() => {
     const [o, a] = [this.objetivo(), this.anotacion()];

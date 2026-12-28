@@ -109,7 +109,9 @@ describe('entrar', () => {
     const p = await abrir('/anios', SESION_DE_PRUEBA);
     p.supabase.respuestaSalida = { error: { status: 0 } };
     await p.salir();
-    expect(p.raiz.querySelector('[role="alert"]')?.textContent).toContain('No hay conexión');
+    expect(p.raiz.querySelector('app-cuenta [role="alert"]')?.textContent).toContain(
+      'No hay conexión',
+    );
     expect(p.url()).toBe('/anios');
   });
 

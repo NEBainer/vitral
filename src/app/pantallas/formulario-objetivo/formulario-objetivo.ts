@@ -28,6 +28,7 @@ import {
   smart,
   Tipo,
 } from '../../dominio/borrador';
+import { estaCerrado } from '../../dominio/cierre';
 import { aniosParaCargar, hoyLocal } from '../../dominio/fechas';
 import {
   avancesQuePierde,
@@ -139,6 +140,9 @@ export class FormularioObjetivo {
     const b = this.borrador();
     if (this.pasoActual() === 2) return erroresPaso2(b);
     const errores = erroresPaso1(b);
+    if (this.delAnio.hasValue() && estaCerrado(b.anio, this.delAnio.value(), this.hoy)) {
+      errores.categoria = `Ya cerraste ${b.anio}. Reabrilo desde "Años" para sumar objetivos.`;
+    }
     if (this.categorias().some((c) => c.llena && c.valor === b.categoria)) {
       errores.categoria = `Ya tiene ${MAX_OBJETIVOS_POR_CATEGORIA} objetivos. Elegí otra.`;
     }
@@ -198,6 +202,10 @@ export class FormularioObjetivo {
   protected readonly errorBorrar = signal<string | null>(null);
 
   constructor() {
+    // Un objetivo cerrado es de solo lectura, aunque se llegue por la dirección.
+    effect(() => {
+      if (this.editado()?.cierre) this.salir();
+    });
     // Al pasar de paso cambia toda la pantalla: se vuelve arriba y se avisa con el foco.
     let anterior = 1;
     effect(() => {

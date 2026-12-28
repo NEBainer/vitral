@@ -2,6 +2,7 @@ import { Component, computed, inject, resource, signal, viewChild } from '@angul
 import { RouterLink } from '@angular/router';
 import { DatosObjetivos } from '../../datos/objetivos';
 import { enVitral, pideAvances, progresoDe, resumenAvance } from '../../dominio/anotar';
+import { contarCumplidos, estaCerrado, puedeCerrarse } from '../../dominio/cierre';
 import { aniosParaCargar, hoyLocal, nombreMes } from '../../dominio/fechas';
 import { NOMBRE_CATEGORIA, Objetivo } from '../../dominio/objetivo';
 import { CATEGORIAS } from '../../dominio/tipos';
@@ -41,10 +42,18 @@ export class EsteAnio {
   /** Mes en que arranca el primero, para cuando todavía no empezó ninguno. */
   protected readonly empiezan = computed(() => {
     const [primera] = this.objetivos()
+      .filter((o) => o.cierre === null)
       .map((o) => o.empiezaEn)
       .sort();
     return primera ? nombreMes(primera) : '';
   });
+  protected readonly cerrado = computed(() =>
+    estaCerrado(this.anio(), this.objetivos(), this.hoy()),
+  );
+  protected readonly cumplidos = computed(() => contarCumplidos(this.objetivos()));
+  protected readonly cerrable = computed(
+    () => puedeCerrarse(this.anio(), this.hoy()) && !this.cerrado(),
+  );
   protected readonly filas = computed(() =>
     CATEGORIAS.map((categoria) => {
       const propios = this.objetivos().filter((o) => o.categoria === categoria);
@@ -77,11 +86,12 @@ export class EsteAnio {
     });
   }
 
-  /** En diciembre, si este año no tiene objetivos, se muestra el que viene ya preparado. */
+  /** En diciembre, si este año no tiene objetivos o ya se cerró, se muestra el que viene ya preparado. */
   private async traer(): Promise<{ anio: number; objetivos: Objetivo[] }> {
     const [anio, proximo] = aniosParaCargar(this.hoy());
     const objetivos = await this.datos.traerAnio(anio);
-    if (objetivos.length === 0 && proximo) {
+    const terminado = objetivos.length === 0 || estaCerrado(anio, objetivos, this.hoy());
+    if (terminado && proximo) {
       const delProximo = await this.datos.traerAnio(proximo);
       if (delProximo.length > 0) return { anio: proximo, objetivos: delProximo };
     }

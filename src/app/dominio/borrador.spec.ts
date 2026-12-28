@@ -150,6 +150,7 @@ describe('borrador', () => {
       terminaEn: '2027-12-31',
       dificultad: null,
       cierre: null,
+      aprendizaje: null,
       avances: [],
       pasos: [],
     };
