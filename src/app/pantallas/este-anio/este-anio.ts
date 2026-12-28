@@ -31,6 +31,7 @@ import { Celebracion } from './celebracion';
 
 @Component({
   selector: 'app-este-anio',
+  host: { '(document:visibilitychange)': 'alVolver()' },
   imports: [RouterLink, AnotarAvance, Boton, BotonSonido, Celebracion, Vitral],
   templateUrl: './este-anio.html',
   styleUrl: './este-anio.css',
@@ -39,13 +40,13 @@ export class EsteAnio {
   private readonly datos = inject(DatosObjetivos);
   private readonly avisos = inject(Avisos);
   private readonly sonidos = inject(Sonidos);
-  private readonly hoy = hoyLocal();
+  private readonly hoy = signal(hoyLocal());
   protected readonly hoja = viewChild(AnotarAvance);
   private readonly celebracion = viewChild(Celebracion);
 
   protected readonly vista = resource({ loader: () => this.traer() });
   protected readonly anio = computed(() =>
-    this.vista.hasValue() ? this.vista.value().anio : Number(this.hoy.slice(0, 4)),
+    this.vista.hasValue() ? this.vista.value().anio : Number(this.hoy().slice(0, 4)),
   );
   protected readonly objetivos = computed(() =>
     this.vista.hasValue() ? this.vista.value().objetivos : [],
@@ -56,7 +57,7 @@ export class EsteAnio {
     return `${encendidos} de ${total} vidrios encendidos`;
   });
   protected readonly activos = computed(() =>
-    this.objetivos().some((o) => pideAvances(o, this.hoy)),
+    this.objetivos().some((o) => pideAvances(o, this.hoy())),
   );
   /** Mes en que arranca el primero, para cuando todavía no empezó ninguno. */
   protected readonly empiezan = computed(() => {
@@ -73,7 +74,7 @@ export class EsteAnio {
       return {
         categoria,
         nombre,
-        activa: propios.some((o) => pideAvances(o, this.hoy)),
+        activa: propios.some((o) => pideAvances(o, this.hoy())),
         barras: propios.map((o) => ({ id: o.id, porcentaje: progresoDe(o) * 100 })),
         descripcion: `${nombre}. ${detalle}`,
       };
@@ -88,6 +89,16 @@ export class EsteAnio {
   constructor() {
     // "Deshacer" actualiza esta pantalla: si la persona se va, deja de ofrecerse.
     inject(DestroyRef).onDestroy(() => this.avisos.cerrar());
+  }
+
+  /** La app instalada queda abierta de un día para el otro: al volver, puede ser otro año. */
+  protected alVolver(): void {
+    // Con algo abierto no se toca nada: se perdería lo que se está cargando.
+    if (document.hidden || this.hoy() === hoyLocal() || document.querySelector('dialog[open]')) {
+      return;
+    }
+    this.hoy.set(hoyLocal());
+    this.vista.reload();
   }
 
   protected alGuardar(cambio: AvanceGuardado): void {
@@ -136,7 +147,7 @@ export class EsteAnio {
 
   /** En diciembre, si este año no tiene objetivos, se muestra el que viene ya preparado. */
   private async traer(): Promise<{ anio: number; objetivos: Objetivo[] }> {
-    const [anio, proximo] = aniosParaCargar(this.hoy);
+    const [anio, proximo] = aniosParaCargar(this.hoy());
     const objetivos = await this.datos.traerAnio(anio);
     if (objetivos.length === 0 && proximo) {
       const delProximo = await this.datos.traerAnio(proximo);

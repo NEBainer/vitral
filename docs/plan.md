@@ -10,7 +10,7 @@ Una etapa por vez. Cada una termina con algo que se puede usar y probar. Marcá 
 
 ## 1. Entrar
 - [x] Migración aplicada en Supabase.
-- [x] Ingreso con mail y contraseña, sesión persistente y guard en las rutas.
+- [ ] Ingreso con mail y contraseña, sesión persistente y guard en las rutas.
 - [x] Estados de cargando y error con mensajes claros en español.
 - [x] Cerrar sesión.
 
@@ -33,7 +33,7 @@ Mail y contraseña, no link mágico: en iPhone el link abre el navegador y la se
 - [x] Servicio de audio según `docs/diseno.md`, con botón para silenciar que se recuerda en el dispositivo.
 - [x] Celebración a pantalla completa, una sola vez por cumplimiento.
 - [x] Vibración corta donde el navegador la soporte.
-- [x] Probado en un celular real, con el modo silencio activado y desactivado.
+- [ ] Probado en un celular real, con el modo silencio activado y desactivado.
 
 ## 5. En el celular
 - [ ] PWA instalable con ícono propio, en Android y iPhone.

@@ -16,9 +16,11 @@ export class Avisos {
   readonly mensaje = this.actual.asReadonly();
   private reloj?: ReturnType<typeof setTimeout>;
 
-  mostrar(texto: string, accion?: Mensaje['accion']): void {
+  /** `fijo`: no se va solo. Para cuando tocarlo es la única forma de seguir. */
+  mostrar(texto: string, accion?: Mensaje['accion'], fijo = false): void {
     this.actual.set({ texto, accion });
     clearTimeout(this.reloj);
+    if (fijo) return;
     this.reloj = setTimeout(
       () => this.actual.set(null),
       accion ? DURACION_CON_ACCION_MS : DURACION_MS,

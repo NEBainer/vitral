@@ -268,4 +268,25 @@ describe('este año', () => {
     expect(fiesta().open).toBe(false);
     expect(aviso()?.texto).toBe('Avance guardado');
   });
+
+  it('abierta desde el año anterior, al volver en enero deja anotar', async () => {
+    vi.setSystemTime(new Date(2026, 11, 31, 22));
+    await abrir(libros);
+    expect(boton('Anotar avance')).toBeUndefined();
+    vi.setSystemTime(new Date(2027, 0, 1, 9));
+    document.dispatchEvent(new Event('visibilitychange'));
+    await listo();
+    expect(boton('Anotar avance')).toBeDefined();
+  });
+
+  it('al volver otro día no toca lo que se está cargando', async () => {
+    await abrir(libros);
+    await tocar('Anotar avance');
+    await escribir('#nota', 'A medio escribir');
+    vi.setSystemTime(new Date(2027, 2, 11, 9));
+    document.dispatchEvent(new Event('visibilitychange'));
+    await listo();
+    expect(dialogo().open).toBe(true);
+    expect(raiz().querySelector<HTMLInputElement>('#nota')!.value).toBe('A medio escribir');
+  });
 });
