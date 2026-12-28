@@ -33,7 +33,7 @@ Mail y contraseña, no link mágico: en iPhone el link abre el navegador y la se
 - [x] Servicio de audio según `docs/diseno.md`, con botón para silenciar que se recuerda en el dispositivo.
 - [x] Celebración a pantalla completa, una sola vez por cumplimiento.
 - [x] Vibración corta donde el navegador la soporte.
-- [ ] Probado en un celular real, con el modo silencio activado y desactivado.
+- [x] Probado en un celular real, con el modo silencio activado y desactivado.
 
 ## 5. En el celular
 - [ ] PWA instalable con ícono propio, en Android y iPhone.
