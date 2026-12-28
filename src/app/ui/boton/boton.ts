@@ -8,7 +8,7 @@ import { Component, input } from '@angular/core';
   host: { '[class]': 'variante()' },
 })
 export class Boton {
-  readonly variante = input<'primario' | 'neutro' | 'peligro' | 'texto' | 'texto-peligro'>(
-    'primario',
-  );
+  readonly variante = input<
+    'primario' | 'neutro' | 'claro' | 'peligro' | 'texto' | 'texto-peligro'
+  >('primario');
 }

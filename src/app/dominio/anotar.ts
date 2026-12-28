@@ -1,5 +1,5 @@
 import { formatearNumero, leerNumero } from './numeros';
-import { Objetivo } from './objetivo';
+import { NOMBRE_CATEGORIA, Objetivo } from './objetivo';
 import { calcularProgreso, vecesPorPeriodo } from './progreso';
 import { construirVitral, ObjetivoEnVitral } from './vitral';
 
@@ -105,19 +105,43 @@ export function aplicar(o: Objetivo, a: Anotacion): Objetivo {
   return { ...o, avances: [...o.avances.filter((x) => x.id !== a.id), avance] };
 }
 
-/** Texto del aviso al guardar. Mira el vitral completo: es lo que la persona ve cambiar. */
-export function describirGuardado(
+export interface Cambio {
+  vidriosAntes: number;
+  vidriosDespues: number;
+  /** Solo cuando pasa de menos de 1 a 1: sumar a algo ya cumplido no vuelve a festejar. */
+  cumplido: boolean;
+}
+
+/** Qué cambió al guardar. Mira el vitral completo: es lo que la persona ve cambiar. */
+export function compararVitral(
   antes: readonly Objetivo[],
   despues: readonly Objetivo[],
   objetivoId: string,
-): string {
+): Cambio {
   const progreso = (lista: readonly Objetivo[]) => {
     const o = lista.find((x) => x.id === objetivoId);
     return o ? progresoDe(o) : 0;
   };
-  if (progreso(antes) < 1 && progreso(despues) >= 1) return 'Guardado: objetivo cumplido';
-  const nuevos =
-    construirVitral(enVitral(despues)).encendidos - construirVitral(enVitral(antes)).encendidos;
+  return {
+    vidriosAntes: construirVitral(enVitral(antes)).encendidos,
+    vidriosDespues: construirVitral(enVitral(despues)).encendidos,
+    cumplido: progreso(antes) < 1 && progreso(despues) >= 1,
+  };
+}
+
+/** Texto del aviso al guardar. */
+export function describirGuardado(c: Cambio): string {
+  if (c.cumplido) return 'Guardado: objetivo cumplido';
+  const nuevos = c.vidriosDespues - c.vidriosAntes;
   if (nuevos <= 0) return 'Avance guardado';
   return nuevos === 1 ? 'Guardado: 1 vidrio nuevo' : `Guardado: ${nuevos} vidrios nuevos`;
+}
+
+/** Bajada de la celebración: nombra lo más grande que se completó. */
+export function detalleCumplido(objetivos: readonly Objetivo[], o: Objetivo): string {
+  const completos = (lista: readonly Objetivo[]) => lista.every((x) => progresoDe(x) >= 1);
+  if (completos(objetivos)) return 'Objetivo cumplido. Tu vitral quedó completo.';
+  return completos(objetivos.filter((x) => x.categoria === o.categoria))
+    ? `Objetivo cumplido. ${NOMBRE_CATEGORIA[o.categoria]} quedó completa.`
+    : 'Objetivo cumplido.';
 }

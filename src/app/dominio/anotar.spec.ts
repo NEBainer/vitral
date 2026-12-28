@@ -2,7 +2,9 @@ import {
   Anotacion,
   anotacionNueva,
   aplicar,
+  compararVitral,
   describirGuardado,
+  detalleCumplido,
   erroresAnotacion,
   progresoDe,
   resumenAvance,
@@ -98,12 +100,30 @@ describe('anotar un avance', () => {
 
   it('el aviso dice qué cambió en el vitral', () => {
     const texto = (o: Objetivo, valor: string) =>
-      describirGuardado([o], [aplicar(o, con(o, { valor }))], o.id);
+      describirGuardado(compararVitral([o], [aplicar(o, con(o, { valor }))], o.id));
     expect(texto(objetivo({}), '1')).toBe('Guardado: 1 vidrio nuevo');
     expect(texto(objetivo({}), '6')).toBe('Guardado: 6 vidrios nuevos');
     expect(texto(objetivo({}), '12')).toBe('Guardado: objetivo cumplido');
     expect(texto(frecuencia, '1')).toBe('Guardado: 1 vidrio nuevo');
     const empezado = { ...frecuencia, avances: [avance('2027-03-08', 1)] };
     expect(texto(empezado, '1')).toBe('Avance guardado');
+  });
+
+  it('se cumple una sola vez, y de nuevo si se deshace', () => {
+    const casi = objetivo({ avances: [avance('2027-02-01', 11)] });
+    const listo = aplicar(casi, con(casi, {}));
+    const demas = aplicar(listo, { ...con(listo, {}), id: 'a2' });
+    expect(compararVitral([casi], [listo], 'o1').cumplido).toBe(true);
+    expect(compararVitral([listo], [demas], 'o1').cumplido).toBe(false);
+    expect(compararVitral([listo], [casi], 'o1').cumplido).toBe(false);
+  });
+
+  it('la celebración nombra lo más grande que se completó', () => {
+    const listo = objetivo({ avances: [avance('2027-02-01', 12)] });
+    const otro = objetivo({ id: 'o2' });
+    const lejos = objetivo({ id: 'o3', categoria: 'finanzas' });
+    expect(detalleCumplido([listo], listo)).toContain('Tu vitral quedó completo.');
+    expect(detalleCumplido([listo, lejos], listo)).toContain('Personal quedó completa.');
+    expect(detalleCumplido([listo, otro], listo)).toBe('Objetivo cumplido.');
   });
 });

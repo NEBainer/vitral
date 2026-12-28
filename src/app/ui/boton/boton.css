@@ -12,6 +12,7 @@
 
 :host(.primario),
 :host(.neutro),
+:host(.claro),
 :host(.peligro) {
   width: 100%;
   min-height: var(--alto-boton);
@@ -26,6 +27,16 @@
 :host(.neutro) {
   background: var(--superficie);
   color: var(--tinta);
+}
+
+/* Sobre un fondo de color: el foco azul no se vería. */
+:host(.claro) {
+  background: var(--fondo);
+  color: var(--tinta);
+}
+
+:host(.claro:focus-visible) {
+  outline-color: var(--fondo);
 }
 
 :host(.peligro) {

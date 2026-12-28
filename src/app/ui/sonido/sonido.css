@@ -1,0 +1,27 @@
+button {
+  display: grid;
+  place-items: center;
+  width: var(--tacto-min);
+  height: var(--tacto-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-chip);
+  background: none;
+  cursor: pointer;
+}
+
+svg {
+  width: var(--icono);
+  height: var(--icono);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  button:hover {
+    background: var(--superficie);
+  }
+}

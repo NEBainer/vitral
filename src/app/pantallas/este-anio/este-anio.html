@@ -3,6 +3,7 @@
   @if (objetivos().length > 0) {
     <span class="cuenta">{{ cuenta() }}</span>
   }
+  <app-boton-sonido />
 </header>
 
 @if (vista.isLoading()) {
@@ -85,4 +86,5 @@
     }
   </div>
   <app-anotar-avance [objetivos]="objetivos()" (guardado)="alGuardar($event)" />
+  <app-celebracion (cerrada)="alCerrarCelebracion()" />
 }

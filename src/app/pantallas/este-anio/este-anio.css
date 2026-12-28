@@ -4,6 +4,12 @@ header {
   gap: var(--e-relacionado);
 }
 
+app-boton-sonido {
+  align-self: center;
+  /* El ícono se alinea con el margen; el área tocable sobresale. */
+  margin: 0 calc(var(--e-relacionado) * -1.5) 0 auto;
+}
+
 .cuenta {
   color: var(--tinta-suave);
   font-size: var(--t-meta);

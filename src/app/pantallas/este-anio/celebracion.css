@@ -1,0 +1,70 @@
+dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  color: var(--fondo);
+}
+
+dialog[open] {
+  animation: aparecer var(--dur-hoja) var(--entra);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+.contenido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-seccion);
+  max-width: calc(var(--ancho-formulario) + var(--margen) * 2);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: calc(var(--e-seccion) * 2 + env(safe-area-inset-top)) var(--margen)
+    calc(var(--e-seccion) + env(safe-area-inset-bottom));
+}
+
+.textos {
+  display: grid;
+  gap: var(--e-relacionado);
+}
+
+h2 {
+  overflow-wrap: anywhere;
+  font-size: var(--t-heroe);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.por-que {
+  padding-top: var(--e-grupo);
+  border-top: var(--borde) solid var(--linea-fiesta);
+}
+
+.rotulo {
+  font-size: var(--t-meta);
+}
+
+.frase {
+  margin-top: var(--e-minimo);
+  overflow-wrap: anywhere;
+  font-weight: var(--peso-fuerte);
+}
+
+button {
+  margin-top: auto;
+  /* Aparece donde estaba "Guardar avance": un doble toque la cerraría sin que se vea. */
+  animation: esperar var(--dur-vidrio);
+}
+
+@keyframes esperar {
+  from,
+  to {
+    pointer-events: none;
+  }
+}

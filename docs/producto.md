@@ -23,7 +23,7 @@ Finanzas, Personal, Bienestar, Relaciones y Profesional. Son fijas. Hasta **4 ob
 
 ## Reglas del vitral
 - Las cinco categorías ocupan lo mismo. Cada pétalo se divide en un tramo por objetivo.
-- El primer avance siempre enciende un vidrio. El último se enciende solo al cumplir.
+- El primer avance enciende un vidrio. El último se enciende solo al cumplir. Excepción: en "cambio", un valor que no mejora el de partida se guarda, pero no enciende nada.
 - Lo pendiente es gris, nunca rojo. No hay rachas ni contadores que vuelvan a cero.
 - Agregar o borrar un objetivo redistribuye el pétalo. Es esperable.
 

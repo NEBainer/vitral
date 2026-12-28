@@ -42,6 +42,7 @@
   --fiesta-bienestar: #07505c;
   --fiesta-relaciones: #84182d;
   --fiesta-profesional: #43237f;
+  --linea-fiesta: rgb(255 255 255 / 35%);
 
   /* Tipografía: 4 tamaños y 2 pesos. 14px solo en botones chicos y ayudas; 12px en SMART */
   --fuente-titulo: 'Gabarito', system-ui, sans-serif;

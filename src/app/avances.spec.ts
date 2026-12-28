@@ -6,6 +6,7 @@ import { SUPABASE } from './datos/supabase';
 import { SESION_DE_PRUEBA, SupabaseFalso } from './datos/supabase-falso';
 import { Objetivo } from './dominio/objetivo';
 import { Avisos } from './ui/aviso/aviso';
+import { Sonidos } from './ui/sonido/sonido';
 
 const libros: Objetivo = {
   id: 'libros',
@@ -47,6 +48,7 @@ describe('este año', () => {
   let lista: Objetivo[];
   let respuesta: string | null | Promise<null>;
   const guardar = vi.fn();
+  const sonidos = { silenciado: () => false, preparar: vi.fn(), tocar: vi.fn(), alternar: vi.fn() };
 
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'], now: new Date(2027, 2, 10, 12) });
@@ -56,8 +58,10 @@ describe('este año', () => {
     };
     HTMLDialogElement.prototype.close = function () {
       this.open = false;
+      this.dispatchEvent(new Event('close'));
     };
     respuesta = null;
+    vi.clearAllMocks();
     guardar.mockReset().mockImplementation(async () => respuesta);
     const datos = {
       traerAnio: async (anio: number) => lista.filter((o) => o.anio === anio),
@@ -68,6 +72,7 @@ describe('este año', () => {
         ...appConfig.providers,
         { provide: SUPABASE, useValue: new SupabaseFalso(SESION_DE_PRUEBA) },
         { provide: DatosObjetivos, useValue: datos },
+        { provide: Sonidos, useValue: sonidos },
       ],
     });
   });
@@ -216,5 +221,51 @@ describe('este año', () => {
     await abrir(libros);
     expect(raiz().querySelector('h1')!.textContent).toBe('2027');
     expect(texto()).toContain('Tus objetivos empiezan en enero.');
+  });
+
+  it('suena una vez, cuando la base confirma, y se prepara antes', async () => {
+    let responder!: (r: null) => void;
+    respuesta = new Promise<null>((r) => (responder = r));
+    await abrir(libros);
+    await tocar('Anotar avance');
+    boton('Guardar avance').click();
+    expect(sonidos.preparar).toHaveBeenCalledTimes(1);
+    expect(sonidos.tocar).not.toHaveBeenCalled();
+    responder(null);
+    await listo();
+    expect(sonidos.tocar.mock.calls).toEqual([['vidrio-personal']]);
+    aviso()!.accion!.hacer();
+    await listo();
+    expect(sonidos.tocar.mock.calls.at(-1)).toEqual(['deshacer']);
+  });
+
+  it('si falla al guardar, no suena', async () => {
+    await abrir(libros);
+    await tocar('Anotar avance');
+    respuesta = 'No hay conexión.';
+    await tocar('Guardar avance');
+    expect(sonidos.tocar).not.toHaveBeenCalled();
+  });
+
+  it('al cumplir celebra una vez con el por qué, y después ofrece deshacer', async () => {
+    const fiesta = () => raiz().querySelector<HTMLDialogElement>('app-celebracion dialog')!;
+    await abrir({ ...libros, porQue: 'Me hace bien.' }, marca);
+    await tocar('Anotar avance');
+    await escribir('#valor', '12');
+    await tocar('Guardar avance');
+    expect(fiesta().open).toBe(true);
+    expect(fiesta().textContent).toContain('Leer 12 libros');
+    expect(fiesta().textContent).toContain('Personal quedó completa.');
+    expect(fiesta().textContent).toContain('«Me hace bien.»');
+    expect(sonidos.tocar.mock.calls).toEqual([['objetivo-cumplido']]);
+    expect(aviso()).toBeNull();
+    await tocar('Ver mi año');
+    expect(aviso()?.accion?.texto).toBe('Deshacer');
+
+    raiz().querySelector<HTMLButtonElement>('button.fila')!.click();
+    await listo();
+    await tocar('Guardar avance');
+    expect(fiesta().open).toBe(false);
+    expect(aviso()?.texto).toBe('Avance guardado');
   });
 });

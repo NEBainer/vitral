@@ -30,9 +30,9 @@ Mail y contraseña, no link mágico: en iPhone el link abre el navegador y la se
 - [x] Si falla la red, la hoja queda abierta con lo cargado.
 
 ## 4. Sonido y celebración
-- [ ] Servicio de audio según `docs/diseno.md`, con botón para silenciar que se recuerda en el dispositivo.
-- [ ] Celebración a pantalla completa, una sola vez por cumplimiento.
-- [ ] Vibración corta donde el navegador la soporte.
+- [x] Servicio de audio según `docs/diseno.md`, con botón para silenciar que se recuerda en el dispositivo.
+- [x] Celebración a pantalla completa, una sola vez por cumplimiento.
+- [x] Vibración corta donde el navegador la soporte.
 - [ ] Probado en un celular real, con el modo silencio activado y desactivado.
 
 ## 5. En el celular

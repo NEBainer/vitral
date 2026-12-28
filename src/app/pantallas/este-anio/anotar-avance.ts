@@ -27,6 +27,7 @@ import { describirPlazo, NOMBRE_CATEGORIA, Objetivo } from '../../dominio/objeti
 import { CATEGORIAS, Categoria } from '../../dominio/tipos';
 import { Boton } from '../../ui/boton/boton';
 import { Hoja } from '../../ui/hoja/hoja';
+import { Sonidos } from '../../ui/sonido/sonido';
 
 /** Un objetivo antes y después de anotar: alcanza para mostrar el cambio y para deshacerlo. */
 export interface AvanceGuardado {
@@ -45,6 +46,7 @@ export class AnotarAvance {
   readonly guardado = output<AvanceGuardado>();
 
   private readonly datos = inject(DatosObjetivos);
+  private readonly sonidos = inject(Sonidos);
   private readonly inyector = inject(Injector);
   private readonly elemento = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly hoja = viewChild.required(Hoja);
@@ -140,6 +142,8 @@ export class AnotarAvance {
       return;
     }
     this.guardando.set(true);
+    // Antes de esperar a la base: el audio solo se habilita dentro del toque.
+    this.sonidos.preparar('avance', `vidrio-${antes.categoria}`, 'objetivo-cumplido');
     this.error.set(null);
     const despues = aplicar(antes, anotacion);
     const error = await this.datos.guardarAvance(antes, despues);
