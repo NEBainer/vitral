@@ -1,6 +1,8 @@
 # Base de datos
 
-Migración: `supabase/migrations/20261227000000_inicial.sql`.
+Migraciones, en `supabase/migrations/`:
+- `20261227000000_inicial.sql`: tablas, permisos y límites.
+- `20261230000000_ocho_por_categoria.sql`: el máximo por categoría pasa de 4 a 8. El mismo número está en `MAX_OBJETIVOS_POR_CATEGORIA`: cambian juntos.
 
 ```
 auth.users 1──N objetivos 1──N avances

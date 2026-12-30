@@ -82,11 +82,26 @@ describe('vitral', () => {
     expect(v.completo).toBe(false);
   });
 
-  it('las claves no se repiten y se rechaza un quinto objetivo', () => {
-    const cuatro = ['a', 'b', 'c', 'd'].map((id) => obj(id, 'bienestar'));
-    const claves = construirVitral(cuatro).vidrios.map((x) => x.clave);
+  const enBienestar = (cantidad: number) =>
+    Array.from({ length: cantidad }, (_, i) => obj(`o${i}`, 'bienestar'));
+
+  it('las claves no se repiten y se rechaza un noveno objetivo', () => {
+    const claves = construirVitral(enBienestar(8)).vidrios.map((x) => x.clave);
     expect(new Set(claves).size).toBe(claves.length);
-    expect(() => construirVitral([...cuatro, obj('e', 'bienestar')])).toThrow();
+    expect(() => construirVitral(enBienestar(9))).toThrow();
+  });
+
+  it.each([4, 5, 6, 7, 8])('con %i en una categoría, cada uno tiene 5 vidrios', (cantidad) => {
+    expect(construirVitral(enBienestar(cantidad)).total).toBe(cantidad * 5);
+  });
+
+  it('con más de 4, la línea entre objetivos se afina para no tapar los vidrios', () => {
+    const entreObjetivos = (cantidad: number) =>
+      construirVitral(enBienestar(cantidad)).plomos.find((p) => p.clave === 'bienestar-1')!.grosor;
+    expect(entreObjetivos(4)).toBe(4);
+    // Junto al centro, con 8, cada tramo mide 3,9.
+    expect(entreObjetivos(5)).toBeLessThan(3.9);
+    expect(entreObjetivos(8)).toBeLessThan(3.9);
   });
 });
 

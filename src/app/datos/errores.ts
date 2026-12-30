@@ -1,3 +1,5 @@
+import { MAX_OBJETIVOS_POR_CATEGORIA } from '../dominio/vitral';
+
 /** Traduce un error de Supabase a algo que la persona pueda resolver. */
 export function mensajeDeError(error: {
   code?: string;
@@ -6,7 +8,7 @@ export function mensajeDeError(error: {
 }): string {
   // Lo lanza el trigger `limitar_objetivos` de la base.
   if (error.message === 'LIMITE_CATEGORIA') {
-    return 'Esa categoría ya tiene 4 objetivos, que es el máximo. Elegí otra o borrá uno.';
+    return `Esa categoría ya tiene ${MAX_OBJETIVOS_POR_CATEGORIA} objetivos, que es el máximo. Elegí otra o borrá uno.`;
   }
   // RLS rechaza anotar en un objetivo que ya no existe (se borró en otro dispositivo).
   if (error.code === '42501' && error.status === 403) return 'Este objetivo ya no existe.';

@@ -6,7 +6,7 @@ Escribir los objetivos del año, anotar avances en segundos, ver el progreso de 
 **Sale mal si:** cargar un avance da pereza, si la app hace sentir culpa o si se pierden los datos de un año.
 
 ## Categorías
-Finanzas, Personal, Bienestar, Relaciones y Profesional. Son fijas. Hasta **4 objetivos por categoría y año**; puede haber categorías vacías.
+Finanzas, Personal, Bienestar, Relaciones y Profesional. Son fijas. Hasta **8 objetivos por categoría y año**, que es lo que entra en un pétalo sin que los vidrios dejen de distinguirse; puede haber categorías vacías.
 
 ## Cuatro formas de medir
 

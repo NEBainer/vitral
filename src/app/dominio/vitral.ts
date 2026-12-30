@@ -1,16 +1,20 @@
 import { CATEGORIAS, Categoria } from './tipos';
 
 /** Máximo de objetivos por categoría: con más, los vidrios quedan muy finos. */
-export const MAX_OBJETIVOS_POR_CATEGORIA = 4;
+export const MAX_OBJETIVOS_POR_CATEGORIA = 8;
 
 /** Vidrios por anillo (de adentro hacia afuera) según cuántos objetivos comparten el pétalo. */
-const VIDRIOS_POR_ANILLO: Record<number, readonly number[]> = {
-  0: [2, 3, 4, 3],
-  1: [2, 3, 4, 3],
-  2: [1, 2, 3, 2],
-  3: [1, 1, 2, 2],
-  4: [1, 1, 1, 2],
-};
+function vidriosPorAnillo(objetivosEnCategoria: number): readonly number[] {
+  if (objetivosEnCategoria <= 1) return [2, 3, 4, 3];
+  if (objetivosEnCategoria === 2) return [1, 2, 3, 2];
+  if (objetivosEnCategoria === 3) return [1, 1, 2, 2];
+  return [1, 1, 1, 2];
+}
+
+/** Con muchos objetivos, una línea gruesa taparía la punta de los vidrios junto al centro. */
+function grosorEntreObjetivos(objetivosEnCategoria: number): number {
+  return objetivosEnCategoria > 4 ? 3 : 4;
+}
 
 const RADIOS = [25, 52, 84, 116, 136] as const;
 const CENTRO = 160;
@@ -49,8 +53,7 @@ export interface Vitral {
 }
 
 export function vidriosPorObjetivo(objetivosEnCategoria: number): number {
-  const anillos = VIDRIOS_POR_ANILLO[Math.min(objetivosEnCategoria, MAX_OBJETIVOS_POR_CATEGORIA)];
-  return anillos.reduce((a, b) => a + b, 0);
+  return vidriosPorAnillo(objetivosEnCategoria).reduce((a, b) => a + b, 0);
 }
 
 /** El primer avance ya enciende un vidrio; el último se enciende solo al cumplir. */
@@ -79,7 +82,7 @@ export function construirVitral(objetivos: readonly ObjetivoEnVitral[]): Vitral 
     }
     // Una categoría vacía igual dibuja su pétalo, apagado y sin sumar al total.
     const tramos: (ObjetivoEnVitral | null)[] = propios.length > 0 ? propios : [null];
-    const anillos = VIDRIOS_POR_ANILLO[propios.length];
+    const anillos = vidriosPorAnillo(propios.length);
     const ancho = anchoPetalo / tramos.length;
     const cantidad = vidriosPorObjetivo(propios.length);
 
@@ -116,7 +119,7 @@ export function construirVitral(objetivos: readonly ObjetivoEnVitral[]): Vitral 
       plomos.push({
         clave: `${categoria}-${g}`,
         d: `M${punto(RADIOS[0], desde)} L${punto(RADIOS[4], desde)}`,
-        grosor: g === 0 ? 7 : 4,
+        grosor: g === 0 ? 7 : grosorEntreObjetivos(propios.length),
       });
     });
   });

@@ -108,7 +108,7 @@ describe('datos de objetivos', () => {
       cuerpo: { code: 'P0001', message: 'LIMITE_CATEGORIA' },
     };
     const { datos } = preparar(() => respuesta);
-    expect(await datos.crear(borrador({}))).toContain('ya tiene 4 objetivos');
+    expect(await datos.crear(borrador({}))).toContain('ya tiene 8 objetivos');
     respuesta = 'sin red';
     expect(await datos.borrar('o1')).toContain('No hay conexión');
     respuesta = { status: 401, cuerpo: { code: 'PGRST301', message: 'JWT expired' } };

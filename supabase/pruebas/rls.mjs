@@ -63,8 +63,9 @@ ok(
   'cambio 90 a 80 pasa',
   Array.isArray(await as(A, ins('personal', 'cambio', ',meta,valor_inicial', ',80,90'))),
 );
-for (let i = 0; i < 4; i++) await as(A, ins('finanzas', 'pasos'));
-ok('quinto en categoria falla', String(await as(A, ins('finanzas', 'pasos'))).includes('LIMITE'));
+for (let i = 0; i < 7; i++) await as(A, ins('finanzas', 'pasos'));
+ok('octavo en categoria pasa', Array.isArray(await as(A, ins('finanzas', 'pasos'))));
+ok('noveno en categoria falla', String(await as(A, ins('finanzas', 'pasos'))).includes('LIMITE'));
 ok('B si puede en finanzas', Array.isArray(await as(B, ins('finanzas', 'pasos'))));
 await db.exec('set role anon');
 let e = '';

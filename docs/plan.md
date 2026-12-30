@@ -19,7 +19,7 @@ Mail y contraseña, no link mágico: en iPhone el link abre el navegador y la se
 ## 2. Objetivos
 - [x] Alta en dos pasos con los cuatro tipos y las letras SMART.
 - [x] Lista por categoría, edición y borrado con confirmación que diga cuántos avances se pierden.
-- [x] El quinto objetivo de una categoría se evita en la interfaz, y el error `LIMITE_CATEGORIA` de la base muestra un mensaje entendible.
+- [x] El noveno objetivo de una categoría se evita en la interfaz, y el error `LIMITE_CATEGORIA` de la base muestra un mensaje entendible.
 - [x] Estado vacío que invite a crear el primero.
 
 ## 3. Vitral y avances

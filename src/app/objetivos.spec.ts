@@ -110,9 +110,9 @@ describe('objetivos', () => {
   });
 
   it('agrupa por categoría y no deja agregar en la que está llena', async () => {
-    datos.lista = ['a', 'b', 'c', 'd'].map((id) => ejemplo({ id }));
+    datos.lista = [...'abcdefgh'].map((id) => ejemplo({ id }));
     await abrir('/objetivos');
-    expect(texto()).toContain('Personal4 de 4');
+    expect(texto()).toContain('Personal8 de 8');
     expect(texto()).toContain('12 libros · Hasta el 31 dic');
     expect(raiz().querySelector('[aria-label="Agregar objetivo en Personal"]')).toBeNull();
     expect(raiz().querySelector('[aria-label="Agregar objetivo en Finanzas"]')).not.toBeNull();
@@ -177,12 +177,12 @@ describe('objetivos', () => {
   });
 
   it('una categoría llena no se puede elegir', async () => {
-    datos.lista = ['a', 'b', 'c', 'd'].map((id) => ejemplo({ id }));
+    datos.lista = [...'abcdefgh'].map((id) => ejemplo({ id }));
     await abrir('/objetivos/nuevo?categoria=personal');
     expect(raiz().querySelector<HTMLInputElement>('input[value="personal"]')!.disabled).toBe(true);
     await escribir('#titulo', 'Uno más');
     await tocar('Definir la meta');
-    expect(texto()).toContain('Ya tiene 4 objetivos. Elegí otra.');
+    expect(texto()).toContain('Ya tiene 8 objetivos. Elegí otra.');
   });
 
   it('si falla al guardar, muestra el motivo y conserva lo escrito', async () => {
