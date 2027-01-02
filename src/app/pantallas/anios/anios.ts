@@ -40,6 +40,16 @@ import { Vitral } from '../../ui/vitral/vitral';
           </li>
         }
       </ul>
+      <div class="anterior">
+        <a
+          appBoton
+          variante="texto"
+          routerLink="/objetivos/nuevo"
+          [queryParams]="{ anio: anterior }"
+        >
+          Agregar un año anterior
+        </a>
+      </div>
       @if (destacada(); as d) {
         <section>
           <h2>{{ d.titulo }}</h2>
@@ -54,6 +64,7 @@ import { Vitral } from '../../ui/vitral/vitral';
 export class Anios {
   private readonly datos = inject(DatosObjetivos);
   private readonly hoy = hoyLocal();
+  protected readonly anterior = Number(this.hoy.slice(0, 4)) - 1;
   protected readonly vista = resource({
     loader: async () => agruparPorAnio(await this.datos.traerTodos()),
   });

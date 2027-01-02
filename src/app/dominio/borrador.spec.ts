@@ -11,7 +11,7 @@ import {
   periodosSugeridos,
   smart,
 } from './borrador';
-import { aniosParaCargar, hoyLocal } from './fechas';
+import { aniosParaCargar, aniosParaElegir, hoyLocal } from './fechas';
 import { leerNumero } from './numeros';
 import {
   avancesQuePierde,
@@ -30,6 +30,11 @@ const con = (cambios: Partial<Borrador>): Borrador => ({
 });
 
 describe('año y fechas', () => {
+  it('para elegir van del más nuevo al más viejo que acepta la base', () => {
+    expect(aniosParaElegir('2022-03-10')).toEqual([2022, 2021, 2020]);
+    expect(aniosParaElegir('2022-12-01')).toEqual([2023, 2022, 2021, 2020]);
+  });
+
   it('desde diciembre se puede elegir también el próximo año', () => {
     expect(aniosParaCargar('2026-11-30')).toEqual([2026]);
     expect(aniosParaCargar('2026-12-01')).toEqual([2026, 2027]);

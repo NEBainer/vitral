@@ -32,13 +32,15 @@
     <form novalidate (submit)="seguir($event)">
       @if (pasoActual() === 1) {
         <div class="campos">
-          @if (!id() && anios.length > 1) {
-            <app-segmentos
-              leyenda="¿Para qué año?"
-              [opciones]="anios"
-              [valor]="borrador().anio"
-              (valorChange)="elegirAnio($event)"
-            />
+          @if (!id()) {
+            <div class="campo">
+              <label for="anio">¿Para qué año?</label>
+              <select id="anio" (change)="elegirAnio(+texto($event))">
+                @for (a of anios; track a) {
+                  <option [value]="a" [selected]="a === borrador().anio">{{ a }}</option>
+                }
+              </select>
+            </div>
           }
 
           <fieldset
@@ -356,6 +358,11 @@
               (blur)="tocar('empiezaEn')"
             />
             <p class="error" id="empieza-error">{{ falla('empiezaEn') }}</p>
+            @if (!id() && (falla('empiezaEn') || falla('terminaEn'))) {
+              <p class="ayuda debajo">
+                Este objetivo es de {{ borrador().anio }}: el año se cambia en el paso 1.
+              </p>
+            }
           </div>
 
           <div>

@@ -47,6 +47,16 @@
         }
       </ul>
       <div class="acciones">
+        @if (ampliable()) {
+          <a
+            appBoton
+            variante="texto"
+            routerLink="/objetivos/nuevo"
+            [queryParams]="{ anio: anio() }"
+          >
+            Agregar objetivo
+          </a>
+        }
         <button appBoton variante="texto" type="button" (click)="exportar()">
           Exportar {{ anio() }}
         </button>

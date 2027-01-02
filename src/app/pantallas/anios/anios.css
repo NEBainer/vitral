@@ -35,6 +35,10 @@ li a {
   font-variant-numeric: tabular-nums;
 }
 
+.anterior {
+  margin-top: var(--e-grupo);
+}
+
 section {
   margin-top: var(--e-seccion);
   padding-top: var(--e-grupo);

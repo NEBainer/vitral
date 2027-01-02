@@ -215,6 +215,23 @@ describe('cierre y años', () => {
     expect(texto()).toContain('Ingresaste como ana@ejemplo.com');
   });
 
+  it('la galería ofrece cargar un año anterior', async () => {
+    await abrir('/anios', libros);
+    const enlace = boton('Agregar un año anterior');
+    expect(enlace.getAttribute('href')).toBe('/objetivos/nuevo?anio=2026');
+  });
+
+  it('un año anterior permite sumar objetivos hasta que se cierra', async () => {
+    await abrir('/anios/2025', { ...libros, anio: 2025 });
+    expect(boton('Agregar objetivo').getAttribute('href')).toBe('/objetivos/nuevo?anio=2025');
+    expect(boton('Cerrar 2025')).toBeDefined();
+    lista = [{ ...cerrado(libros, 'cumplido'), anio: 2025 }];
+    await harness.navigateByUrl('/anios');
+    await harness.navigateByUrl('/anios/2025');
+    await listo();
+    expect(boton('Agregar objetivo')).toBeUndefined();
+  });
+
   it('un año cerrado muestra lo que dejó y se puede reabrir', async () => {
     const descartado = cerrado(cuotas, 'ya_no_era_para_mi');
     await abrir('/anios/2027', cerrado(libros, 'a_medias', 'Con fecha fija.'), descartado);

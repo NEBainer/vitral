@@ -11,7 +11,7 @@ import {
   respaldo,
   resumenAnio,
 } from '../../dominio/cierre';
-import { hoyLocal } from '../../dominio/fechas';
+import { hoyLocal, yaPaso } from '../../dominio/fechas';
 import { Avisos } from '../../ui/aviso/aviso';
 import { Boton } from '../../ui/boton/boton';
 import { Confirmar } from '../../ui/confirmar/confirmar';
@@ -50,6 +50,8 @@ export class Anio {
   protected readonly cerrable = computed(
     () => puedeCerrarse(this.numero(), this.hoy) && !this.cerrado(),
   );
+  /** Los años en curso se completan desde "Objetivos". */
+  protected readonly ampliable = computed(() => yaPaso(this.numero(), this.hoy) && !this.cerrado());
   protected readonly empezado = computed(() => cierreEmpezado(this.objetivos()));
   protected readonly filas = computed(() =>
     this.objetivos().map((o) => ({

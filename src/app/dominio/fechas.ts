@@ -10,6 +10,17 @@ export function aniosParaCargar(hoy: string): number[] {
   return hoy.slice(5, 7) === '12' ? [anio, anio + 1] : [anio];
 }
 
+/** El más viejo que acepta la base (restricción de `objetivos.anio`). */
+const PRIMER_ANIO = 2020;
+
+/** Al crear se suman los años que ya pasaron, para armar el historial. Del más nuevo al más viejo. */
+export function aniosParaElegir(hoy: string): number[] {
+  const ultimo = Math.max(...aniosParaCargar(hoy));
+  return Array.from({ length: ultimo - PRIMER_ANIO + 1 }, (_, i) => ultimo - i);
+}
+
+export const yaPaso = (anio: number, hoy: string): boolean => anio < Number(hoy.slice(0, 4));
+
 /** Por defecto un objetivo empieza hoy, o el 1 de enero si es de otro año. */
 export function inicioPorDefecto(anio: number, hoy: string): string {
   return hoy.startsWith(`${anio}-`) ? hoy : `${anio}-01-01`;

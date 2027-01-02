@@ -38,6 +38,9 @@ class DatosFalsos {
     if (this.error) throw new Error(this.error);
     return this.lista.filter((o) => o.anio === anio);
   }
+  async traerTodos() {
+    return this.lista;
+  }
   async traer(id: string) {
     return this.lista.find((o) => o.id === id) ?? null;
   }
@@ -127,15 +130,73 @@ describe('objetivos', () => {
     expect(texto()).toContain('Todavía no hay objetivos');
   });
 
-  it('el año se elige solo en diciembre', async () => {
-    await abrir('/objetivos/nuevo');
-    expect(texto()).not.toContain('¿Para qué año?');
-    vi.setSystemTime(new Date(2026, 11, 27, 12));
-    await harness.navigateByUrl('/objetivos');
-    await harness.navigateByUrl('/objetivos/nuevo');
+  const elegirAnio = async (anio: string) => {
+    const campo = raiz().querySelector<HTMLSelectElement>('#anio')!;
+    campo.value = anio;
+    campo.dispatchEvent(new Event('change'));
     await listo();
-    expect(texto()).toContain('¿Para qué año?');
-    await tocar('2027');
+  };
+  const aniosOfrecidos = () =>
+    [...raiz().querySelectorAll<HTMLOptionElement>('#anio option')].map((o) => o.value);
+
+  it('por defecto es para este año, y se puede elegir uno anterior', async () => {
+    await abrir('/objetivos/nuevo');
+    expect(raiz().querySelector<HTMLSelectElement>('#anio')!.value).toBe('2027');
+    expect(aniosOfrecidos()).toEqual([
+      '2027',
+      '2026',
+      '2025',
+      '2024',
+      '2023',
+      '2022',
+      '2021',
+      '2020',
+    ]);
+  });
+
+  it('crea un objetivo de un año anterior y lleva a ese año', async () => {
+    await abrir('/objetivos/nuevo?categoria=bienestar');
+    await elegirAnio('2025');
+    await escribir('#titulo', 'Correr 10 km');
+    await tocar('Definir la meta');
+    await escribir('#meta', '10');
+    await tocar('Crear objetivo');
+    expect(datos.creados[0]).toMatchObject({
+      anio: 2025,
+      empiezaEn: '2025-01-01',
+      terminaEn: '2025-12-31',
+    });
+    expect(TestBed.inject(Router).url).toBe('/anios/2025');
+  });
+
+  it('al salir sin crear, un año anterior sin objetivos vuelve a la galería', async () => {
+    await abrir('/objetivos/nuevo?anio=2025');
+    expect(raiz().querySelector<HTMLSelectElement>('#anio')!.value).toBe('2025');
+    raiz().querySelector<HTMLElement>('.volver')!.click();
+    await listo();
+    expect(TestBed.inject(Router).url).toBe('/anios');
+  });
+
+  it('con una fecha de otro año, explica dónde se cambia el año', async () => {
+    await abrir('/objetivos/nuevo?categoria=bienestar');
+    await escribir('#titulo', 'Correr 10 km');
+    await tocar('Definir la meta');
+    expect(texto()).not.toContain('el año se cambia en el paso 1');
+    const campo = raiz().querySelector<HTMLInputElement>('#empieza')!;
+    campo.value = '2025-01-01';
+    campo.dispatchEvent(new Event('change'));
+    campo.dispatchEvent(new Event('blur'));
+    await listo();
+    expect(texto()).toContain('Elegí una fecha de 2027.');
+    expect(texto()).toContain('el año se cambia en el paso 1');
+  });
+
+  it('en diciembre se suma el año que viene', async () => {
+    vi.setSystemTime(new Date(2026, 11, 27, 12));
+    await abrir('/objetivos/nuevo');
+    expect(aniosOfrecidos().slice(0, 3)).toEqual(['2027', '2026', '2025']);
+    expect(raiz().querySelector<HTMLSelectElement>('#anio')!.value).toBe('2026');
+    await elegirAnio('2027');
     await tocar('Bienestar');
     await escribir('#titulo', 'Correr 10 km');
     await tocar('Definir la meta');

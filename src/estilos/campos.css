@@ -11,6 +11,7 @@ fieldset > legend {
 }
 
 .campo input,
+.campo select,
 .campo textarea {
   width: 100%;
   min-width: 0;
@@ -25,6 +26,19 @@ fieldset > legend {
   height: auto;
   padding-block: var(--e-relacionado);
   resize: vertical;
+}
+
+/* Flecha propia: cada navegador dibuja la suya, o ninguna si el campo tiene borde. */
+.campo select {
+  padding-right: calc(var(--e-grupo) * 2 + var(--e-relacionado));
+  appearance: none;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--tinta) 50%) right
+      calc(var(--e-grupo) + var(--e-minimo)) center / var(--e-minimo) var(--e-minimo) no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--tinta) 50%) right var(--e-grupo) center /
+      var(--e-minimo) var(--e-minimo) no-repeat,
+    var(--fondo);
+  cursor: pointer;
 }
 
 .campo [aria-invalid='true'] {

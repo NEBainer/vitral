@@ -35,6 +35,7 @@ Las letras **SMART** (específico, medible, alcanzable, relevante, con plazo) se
 
 - Si el texto empieza con "Dejar de", "No", "Evitar", "Parar de" o "Abandonar", se sugiere escribirlo en positivo. En la v1 la sugerencia es un texto fijo con un ejemplo, sin IA.
 - "Muy difícil" sugiere achicarlo.
+- El año viene puesto en el actual y se puede cambiar por uno anterior, desde 2020, para armar el historial. En diciembre se suma el que viene. Un año que ya pasó se completa y se cierra desde "Años".
 - "Empieza en" es opcional (por defecto, hoy). Si es futuro, el objetivo aparece como "Empieza en abril" y no pide avances.
 
 ## Anotar un avance
@@ -56,6 +57,8 @@ Con todo cerrado, el año pasa a solo lectura en la interfaz, con opción de rea
 - Con el año cerrado, en diciembre la pantalla principal pasa al próximo si ya tiene objetivos.
 
 ## Años
+Desde acá se agregan objetivos de años anteriores.
+
 Galería de vitrales, uno por año, con "5 de 9 cumplidos". Al tocar uno se ven sus objetivos y aprendizajes.
 
 ## Alcance

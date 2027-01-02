@@ -29,7 +29,7 @@ import {
   Tipo,
 } from '../../dominio/borrador';
 import { estaCerrado } from '../../dominio/cierre';
-import { aniosParaCargar, hoyLocal } from '../../dominio/fechas';
+import { aniosParaCargar, aniosParaElegir, hoyLocal, yaPaso } from '../../dominio/fechas';
 import {
   avancesQuePierde,
   describirPerdida,
@@ -72,10 +72,7 @@ export class FormularioObjetivo {
   private readonly hoy = hoyLocal();
   protected readonly ejemplo = EJEMPLO;
   protected readonly maximo = MAX_OBJETIVOS_POR_CATEGORIA;
-  protected readonly anios = aniosParaCargar(this.hoy).map((a) => ({
-    valor: a,
-    texto: String(a),
-  }));
+  protected readonly anios = aniosParaElegir(this.hoy);
   protected readonly tipos: { valor: Tipo; texto: string }[] = [
     { valor: 'cantidad', texto: 'Cantidad' },
     { valor: 'frecuencia', texto: 'Frecuencia' },
@@ -103,7 +100,7 @@ export class FormularioObjetivo {
   protected readonly borrador = linkedSignal<Borrador>(() => {
     const original = this.editado();
     if (original) return borradorDe(original);
-    const anio = this.anios.find((a) => a.texto === this.anio())?.valor ?? this.anios[0].valor;
+    const anio = this.anios.find((a) => String(a) === this.anio()) ?? aniosParaCargar(this.hoy)[0];
     return {
       ...borradorNuevo(crypto.randomUUID(), anio, this.hoy),
       categoria: CATEGORIAS.find((c) => c === this.categoria()) ?? null,
@@ -222,7 +219,7 @@ export class FormularioObjetivo {
   }
 
   protected texto(evento: Event): string {
-    return (evento.target as HTMLInputElement | HTMLTextAreaElement).value;
+    return (evento.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement).value;
   }
 
   protected tocar(campo: keyof Borrador): void {
@@ -235,8 +232,7 @@ export class FormularioObjetivo {
     return (visible && this.errores()[campo]) || null;
   }
 
-  protected elegirAnio(anio: number | null): void {
-    if (anio === null) return;
+  protected elegirAnio(anio: number): void {
     this.otraFecha.set(false);
     this.borrador.update((b) => conAnio(b, anio, this.hoy));
   }
@@ -310,7 +306,7 @@ export class FormularioObjetivo {
       return;
     }
     this.avisos.mostrar(editando ? 'Cambios guardados' : 'Objetivo creado');
-    this.salir();
+    this.salir(true);
   }
 
   protected confirmarBorrado(): void {
@@ -329,20 +325,27 @@ export class FormularioObjetivo {
       return;
     }
     this.avisos.mostrar('Objetivo eliminado');
-    this.irALista();
+    this.irALista(false);
   }
 
   /** Al editar se vuelve al objetivo; al crear, a la lista. */
-  private salir(): void {
+  private salir(guardado = false): void {
     const id = this.editado()?.id;
     if (id) this.router.navigate(['/objetivos', id], { replaceUrl: true });
-    else this.irALista();
+    else this.irALista(guardado);
   }
 
   /** Reemplaza la entrada del historial: "atrás" no vuelve a un formulario ya guardado. */
-  private irALista(): void {
+  private irALista(guardado: boolean): void {
+    const { anio } = this.borrador();
+    // Los años que ya pasaron se miran desde "Años"; uno vacío no tiene nada para mostrar.
+    if (yaPaso(anio, this.hoy)) {
+      const hayObjetivos = guardado || (this.delAnio.hasValue() && this.delAnio.value().length > 0);
+      this.router.navigate(hayObjetivos ? ['/anios', anio] : ['/anios'], { replaceUrl: true });
+      return;
+    }
     this.router.navigate(['/objetivos'], {
-      queryParams: { anio: this.borrador().anio },
+      queryParams: { anio },
       replaceUrl: true,
     });
   }
